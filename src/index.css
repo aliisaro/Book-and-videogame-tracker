@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=Barriecito&family=Dekko&family=Dokdo&family=Finger+Paint&family=Fragment+Mono:ital@0;1&family=Kranky&family=Love+Ya+Like+A+Sister&family=Rampart+One&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-synthesis: none;
+  font-family: "Clarity City", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 100;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+/* no text selection or long-press callout, so taps and holds on mobile don't highlight text */
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+  overscroll-behavior: none; /* no pull-to-refresh or rubber-banding */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}
+
+button,
+a {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* typing fields still need to be selectable */
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0px;
+  font-weight: 100;
+}
+
+/* form elements inherit their parent's font */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:hover {
+  cursor:pointer;
+}
+
+input[type="text"],
+select {
+  height: 20px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  outline: none;
+  background-color: #fff;
+  font-size: 12px;
+}
+
+input[type="text"] {
+  width: 100%;
+  max-width: 400px;
+}
+
+select {
+  box-sizing: border-box;
+  height: 25px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border: 1px solid grey;
+  outline: none;
+}
+
+/* a tick that can be changed */
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+/* a tick that can't be changed */
+input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+/* icons are pixel art, keep their pixels sharp when scaled up */
+img[src*="/icons/"] {
+  image-rendering: pixelated;
+}
+
+:root {
+  --neon-red: #ff0080;
+  --neon-orange: #ff7f00;
+  --neon-yellow: #d4ff00;
+  --neon-green: #39ff14;
+  --neon-blue: #4e71ff;
+  --neon-pink: #ff23ff;
+  --neon-purple: #8e3dff;
+  --neon-turqoise: #00ffff;
+
+  --app-min-width: 360px;
+  --app-max-width: 420px;
+
+  --base: #eaedfd;
+  --accent: #ddadf2;
+  --secondary: #E3F2DD;
+  --text-color: rgb(61, 44, 44);
+  --shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+  --dark-border: 1px solid rgba(4, 4, 4, 0.5);
+  --light-border: 1px solid rgba(255, 255, 255, 0.5);
+  --glowy-shadow: 0 0 4px white, inset 0 0 4px white;
+  --box-shadow-button: inset 0px 0px 0px 1px #fdfdfd;
+  --gradient: linear-gradient(0deg, #c3cce7 90%, white 100%);
+  --button-gradient: linear-gradient(white, #c3cce7 50%, #c3cce7 75%, #c3cce7 90%, white);
+}
+
+/* need color */
+.Energy {
+  color: var(--neon-yellow);
+}
+
+.Satiety {
+  color: var(--neon-orange);
+}
+
+.Hygiene {
+  color: var(--neon-turqoise);
+}
+
+.Activity {
+  color: var(--neon-blue);
+}
+
+.Enrichment {
+  color: var(--neon-purple);
+}
+
+.Social {
+  color: var(--neon-pink);
+}
+
+.Environment {
+  color: var(--neon-green);
+}

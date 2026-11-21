@@ -1,0 +1,53 @@
+.panel > div {
+  overflow: auto;
+  padding: 4px;
+  gap: 10px;
+}
+
+.panel .screen {
+  flex: none;
+}
+
+.game {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas {
+  display: block;
+  width: 320px;
+  height: 320px;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.dataOverlay {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  color:white;
+  font-family: "Fragment Mono", monospace;
+  font-size: 12px;
+}
+
+.dataOverlay span {
+  display: flex;
+  align-items: center;
+}
+
+.needsStrip {
+  display: block;
+}
+
+.terminalAndControls {
+  display: flex;
+  gap: 8px;
+  min-height: 100px;
+}

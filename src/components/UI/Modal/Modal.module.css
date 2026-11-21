@@ -1,0 +1,29 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center; 
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  width: 90%;
+  width: 80%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.header h3 {
+  color: var(--text-color);
+  margin: 0;
+}
+
+.content {
+  padding: 8px 10px 10px 10px;
+}

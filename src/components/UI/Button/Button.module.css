@@ -1,0 +1,32 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  border: none;
+  font-size: 12px;
+  background: var(--accent);
+}
+
+.default {
+  border-radius: 8px;
+  color: white;
+  padding: 4px 6px 4px 6px;
+}
+
+.default:hover,
+.default.active {
+  filter: brightness(0.8);
+}
+
+.ghost {
+  background: none;
+  border: none;
+  color: black;
+}
+
+.ghost:hover,
+.ghost.active {
+  color: var(--neon-red);
+}

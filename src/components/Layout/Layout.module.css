@@ -1,0 +1,23 @@
+.layout {
+  display: grid;
+  height: 100dvh;
+  margin: 0 auto;
+  min-width: var(--app-min-width);
+  max-width: var(--app-max-width);
+  gap: 0;
+  grid-template-rows: 1fr auto; /* main takes all spare height, nav is only as tall as its content */
+  background-image:
+    radial-gradient(circle, rgba(0, 0, 0, 0.25) 0.5px, rgba(0, 0, 0, 0.08) 1.5px, transparent 2.5px),
+    radial-gradient(circle, rgba(0, 0, 0, 0.25) 0.5px, rgba(0, 0, 0, 0.08) 1.5px, transparent 2.5px),
+    url("../../assets/backgrounds/pinkClouds.jpg");
+  background-size: 6px 6px, 6px 6px, cover;
+  background-position: 0 0, 3px 3px, center;
+  background-repeat: repeat, repeat, no-repeat;
+}
+
+main {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 10px 8px;
+}

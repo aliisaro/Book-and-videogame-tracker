@@ -1,0 +1,13 @@
+.monthlyProgressContainer {
+  color: white;
+
+}
+
+.monthlyProgressContainer h3 {
+  color:white;
+}
+
+.topRow{
+  display: flex;
+  justify-content: space-between;
+}

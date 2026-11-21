@@ -1,0 +1,31 @@
+nav {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 10px calc(10px + env(safe-area-inset-bottom));
+}
+
+.navLinks {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: white;
+  padding: 4px;
+  border-radius: 6px;
+  border: var(--light-border);
+}
+
+.navLinks a:hover {
+  box-shadow: var(--glowy-shadow);
+  background: #ffffff80;
+}
+
+.navLinks a:active,
+.navLinks a.activeLink {
+  background: linear-gradient(90deg, #53cbef 0%, #dcc66c 50%, #ffa3b6 75%, #53cbef 100%);
+  color: black;
+}
+

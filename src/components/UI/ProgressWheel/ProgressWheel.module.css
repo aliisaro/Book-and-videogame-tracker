@@ -1,0 +1,41 @@
+.wheel {
+  --size: 120px;
+  --thickness: 16px;
+  --color: var(--neon-green);
+  --empty-color: #e3e3e35e;
+
+  width: var(--size);
+  align-self: center;  
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  position: relative;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px black;
+}
+
+.wheel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(farthest-side, var(--color) 98%, transparent) top / var(--thickness) var(--thickness) no-repeat,
+    conic-gradient(var(--color) calc(var(--value) * 1%), var(--empty-color) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--thickness)), #000 0);
+}
+
+/* A dot that rounds the end of the ring */
+.wheel::after {
+  content: "";
+  position: absolute;
+  width: var(--thickness);
+  height: var(--thickness);
+  top: calc(50% - var(--thickness) / 2);
+  left: calc(50% - var(--thickness) / 2);
+  border-radius: 50%;
+  background: var(--color);
+  transform: rotate(calc(var(--value) * 3.6deg)) translateY(calc(var(--thickness) / 2 - var(--size) / 2));
+}

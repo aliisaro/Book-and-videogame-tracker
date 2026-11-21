@@ -1,0 +1,47 @@
+.buttonsContainer {
+  display: grid;
+  justify-items: center;
+}
+
+.gameButton {
+  background: linear-gradient(white, var(--accent)50%, var(--accent) 75%, var(--accent) 90%);
+  border: 1px solid black;
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 1px black;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  aspect-ratio: 1;
+  padding: 0;
+  outline: none;
+}
+
+.gameButton:active {
+  translate: 2px 2px;
+}
+
+.toggleButtons {
+  display: flex;
+  justify-content: space-between;
+  justify-self: stretch;
+}
+
+.toggleButton {
+  border-radius: 6px;
+  width: 24px;
+  height: 20px;
+}
+
+.arrowButtons {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.upAndDownArrows {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}

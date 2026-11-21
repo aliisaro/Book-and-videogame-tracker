@@ -1,0 +1,41 @@
+.terminalContainer {
+  display: flex;
+  padding: 10px;
+  color: white;
+  font-size: 10px;
+  font-family: "Fragment Mono", monospace;
+  overflow: auto;
+}
+
+.terminalContainer ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.terminalContainer li {
+  padding: 2px;
+}
+
+.terminalContainer li::before {
+  content: "> ";
+}
+
+.available {
+  transition: color 0.15s, text-shadow 0.15s;
+}
+
+.available:hover {
+  cursor: pointer;
+  color: #39ff14;
+  text-shadow: 0 0 4px #39ff14, 0 0 8px #39ff14;
+}
+
+.unavailable {
+  color: #555;
+  cursor: not-allowed;
+}
+
+.unavailable::before {
+  color: #555;
+}

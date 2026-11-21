@@ -1,0 +1,36 @@
+.panelContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--light-border);
+}
+
+.solid {
+  background: var(--gradient);
+}
+
+.default {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #f3aeba 80%, transparent),
+    color-mix(in srgb, #a2a2ea 80%, transparent)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--light-border);
+}

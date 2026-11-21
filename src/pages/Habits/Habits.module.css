@@ -1,0 +1,17 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+.container h3 {
+  display: flex;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+  background-color: var(--secondary);
+  color: var(--text-color);
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
