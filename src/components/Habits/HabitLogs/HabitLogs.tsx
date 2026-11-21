@@ -7,7 +7,7 @@ import { Note } from "../../UI/Note/Note";
 import { useHabitStore, type HabitCompletion, type Habit } from "../../../store/HabitStore";
 import { findActiveCompletion, findCompletionThisWeek, findCompletionOnDay, canAddCompletion, canRemoveCompletion, formatDate, getToday, parseDate } from "../../../utils/utils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCircle, faEraser, faPen, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faCircle, faEraser, faPen } from "@fortawesome/free-solid-svg-icons";
 import { AddHabitForm } from "../AddHabitForm/AddHabitForm";
 import type { Frequency } from "../../../game/constants";
 import { showToast } from "../../UI/Toast/Toast";

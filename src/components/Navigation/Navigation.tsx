@@ -2,7 +2,7 @@ import styles from "./Navigation.module.css";
 import { NavLink } from "react-router-dom";
 import { Panel } from "../UI/Panel/Panel";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCalendar, faGamepad, faHome, faList, faPerson, faShop } from "@fortawesome/free-solid-svg-icons";
+import { faCalendar, faGamepad, faList, faPerson } from "@fortawesome/free-solid-svg-icons";
 
 export function Navigation() {
   const navItems = [

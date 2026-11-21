@@ -41,8 +41,8 @@ export function ConfirmDialog() {
         {request.message && <p>{request.message}</p>}
 
         <div className={styles.dialogButtons}>
-          <Button variant="destructive" onClick={() => answer(false)}>Cancel</Button>
-          <Button variant="confirm" onClick={() => answer(true)}>{request.confirmLabel ?? "Confirm"}</Button>
+          <Button variant="ghost" onClick={() => answer(false)}>Cancel</Button>
+          <Button variant="default" onClick={() => answer(true)}>{request.confirmLabel ?? "Confirm"}</Button>
         </div>
       </div>
     </div>,

@@ -13,8 +13,6 @@ export function MonthlyProgress({ year, month }: MonthlyProgressProps) {
   const habits = useHabitStore((state) => state.habits);
   const completions = useHabitStore((state) => state.completions);
 
-  const today = new Date();
-  const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
   const monthStart = formatDate(new Date(year, month, 1)).slice(0, 7); // "YYYY-MM"
 
   const dailyHabits = habits.filter((habit) => habit.frequency === "Daily");
