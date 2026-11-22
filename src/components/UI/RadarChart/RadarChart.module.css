@@ -1,0 +1,41 @@
+.chart {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: auto;
+}
+
+/* Both shapes sit on top of each other */
+.background,
+.data {
+  position: absolute;
+  inset: 0;
+}
+
+/* The full shape: every point is at the edge */
+/*x is how far across, from left to right. 
+0% is the left edge and 100% is the right edge.
+y is how far down, from top to bottom. 
+0% is the top edge and 100% is the bottom edge.*/
+.background {
+  background: #8080806c;
+  clip-path: polygon(
+    50% 0%,
+    89% 19%,
+    99% 61%,
+    72% 95%,
+    28% 95%,
+    1% 61%,
+    11% 19%
+  );
+}
+
+.data {
+  background: #47ffa099;
+}
+
+.label {
+  position: absolute;
+  transform: translate(-50%, -50%); /* centers the text on its point */
+  font-size: 0.8rem;
+}

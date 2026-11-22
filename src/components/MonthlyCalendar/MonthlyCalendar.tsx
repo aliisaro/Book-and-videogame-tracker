@@ -1,7 +1,6 @@
 import styles from "./MonthlyCalendar.module.css";
 import { useHabitStore, type Habit } from "../../store/HabitStore";
 import { formatDate, getToday, getMonday, getWeekNumber, findCompletionOnDay } from "../../utils/utils";
-import { Fragment } from "react";
 import { Button } from "../UI/Button/Button";
 import { Panel } from "../UI/Panel/Panel";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -31,17 +30,6 @@ const FREQUENCY_GROUPS = [
   { label: "Extra", frequency: "NotSpecified" },
 ];
 
-function getCompletionsText(habits: Habit[]): string | undefined {
-  const groups = FREQUENCY_GROUPS
-    .map(({ label, frequency }) => {
-      const lines = habits.filter((habit) => habit.frequency === frequency).map((habit) => `• ${habit.title}`);
-      return lines.length > 0 ? [label, ...lines].join("\n") : "";
-    })
-    .filter((group) => group !== "");
-
-  return groups.length > 0 ? groups.join("\n\n") : undefined;
-}
-
 type MonthlyCalendarProps = {
   year: number;
   month: number; // 0 = January
@@ -52,47 +40,22 @@ export function MonthlyCalendar({ year: viewYear, month: viewMonth, onChangeMont
   const habits = useHabitStore((state) => state.habits);
   const completions = useHabitStore((state) => state.completions);
 
-  const today = new Date();
-
   const daysInMonth = (isLeapYear(viewYear) ? DAYS_LEAP : DAYS)[viewMonth];
   const emptyCells = getStartDayOfMonth(viewYear, viewMonth);
 
-  function getCompletedHabits(date: string) {
-    return completions
-      .filter((completion) => completion.date === date)
-      .map((completion) => habits.find((habit) => habit.id === completion.habitId))
-      .filter((habit) => habit !== undefined);
-  }
-
   const dailyHabits = habits.filter((habit) => habit.frequency === "Daily");
-  const weeklyHabits = habits.filter((habit) => habit.frequency === "Weekly");
+  const allWeeklyHabits = habits.filter((habit) => habit.frequency === "Weekly");
 
-  function renderWeeklyProgress(day: Date) {
-    // nothing to show without weekly habits, or for weeks that haven't started yet
-    const monday = formatDate(getMonday(day));
-    if (weeklyHabits.length === 0 || monday > getToday()) return <div />;
-
-    const isDoneThisWeek = (habit: Habit) => findCompletionOnDay(habit, formatDate(day), completions) !== undefined;
-    const doneHabits = weeklyHabits.filter(isDoneThisWeek);
-    const notDoneHabits = weeklyHabits.filter((habit) => !isDoneThisWeek(habit));
-
-    const tooltipParts = [];
-    if (doneHabits.length > 0) tooltipParts.push(["Done", ...doneHabits.map((habit) => `• ${habit.title}`)].join("\n"));
-    if (notDoneHabits.length > 0) tooltipParts.push(["Not done", ...notDoneHabits.map((habit) => `• ${habit.title}`)].join("\n"));
-
-    return (
-      <div className={styles.weekProgress} data-tooltip={tooltipParts.join("\n\n")}>
-        {doneHabits.length}/{weeklyHabits.length}
-      </div>
-    );
+  // all the cells of the month in order: empty cells (null) until day 1, then every day
+  const cells: (Date | null)[] = Array(emptyCells).fill(null);
+  for (let dayNumber = 1; dayNumber <= daysInMonth; dayNumber++) {
+    cells.push(new Date(viewYear, viewMonth, dayNumber));
   }
 
-  function isToday(a: Date, b: Date) {
-    return (
-      a.getFullYear() === b.getFullYear() &&
-      a.getMonth() === b.getMonth() &&
-      a.getDate() === b.getDate()
-    );
+  // cut the cells into weeks of 7
+  const weeks: (Date | null)[][] = [];
+  for (let i = 0; i < cells.length; i += 7) {
+    weeks.push(cells.slice(i, i + 7));
   }
 
   return (
@@ -104,62 +67,88 @@ export function MonthlyCalendar({ year: viewYear, month: viewMonth, onChangeMont
       </header>
 
       <div className={styles.calendaryBody}>
-        <div className={styles.columnLabel}>Week</div>
+        <div className={styles.row}>
+          <div className={styles.columnLabel}>Week</div>
 
-        {DAYS_OF_THE_WEEK.map((d) => (
-          <div key={d} className={styles.weekDay}>
-            {d}
-          </div>
-        ))}
+          {DAYS_OF_THE_WEEK.map((d) => (
+            <div key={d} className={styles.weekDay}>
+              {d}
+            </div>
+          ))}
 
-        <div className={styles.columnLabel}>Weekly habits</div>
+          <div className={styles.columnLabel}>Weekly habits</div>
+        </div>
 
-        {/* If the month doesn't start on a Monday, the first row's week number goes before the empty cells */}
-        {emptyCells > 0 && (
-          <div className={styles.weekNumber}>{getWeekNumber(new Date(viewYear, viewMonth, 1))}</div>
-        )}
+        {weeks.map((week) => {
+          const firstDay = week.find((day) => day !== null)!; // every week has at least one real day
 
-        {/* Empty cells so day 1 lands on the right weekday */}
-        {Array.from({ length: emptyCells }, (_, i) => (
-          <div key={`empty-${i}`} />
-        ))}
+          const monday = getMonday(firstDay);
+          const sunday = new Date(monday);
+          sunday.setDate(monday.getDate() + 6);
 
-        {Array.from({ length: daysInMonth }, (_, i) => {
-          const dayNumber = i + 1;
-          const cellDate = new Date(viewYear, viewMonth, dayNumber);
-          const column = (emptyCells + i) % 7; // 0 = Monday, 6 = Sunday
-          const isMonday = column === 0;
-          const isRowEnd = column === 6 || dayNumber === daysInMonth;
-          const cellDateString = formatDate(cellDate);
-          const isPast = cellDate <= today;
+          // only weekly habits that were created by the end of this week count
+          const weeklyHabits = allWeeklyHabits.filter((habit) => habit.createdAt <= formatDate(sunday));
 
-          const completedHabits = getCompletedHabits(cellDateString);
+          // for weekly habits, any day of the week works to check if it was done
+          const isDoneThisWeek = (habit: Habit) => findCompletionOnDay(habit, formatDate(firstDay), completions) !== undefined;
+          const doneHabits = weeklyHabits.filter(isDoneThisWeek);
+          const notDoneHabits = weeklyHabits.filter((habit) => !isDoneThisWeek(habit));
 
-          const dailyCompletionCount = completedHabits.filter((habit) => habit.frequency === "Daily").length;
-          const percentage = dailyHabits.length === 0 ? 0 : Math.round((dailyCompletionCount / dailyHabits.length) * 100); // decides the colour
+          const weekklyHabitTooltip = [];
+          if (doneHabits.length > 0) weekklyHabitTooltip.push(["Done", ...doneHabits.map((habit) => `• ${habit.title}`)].join("\n"));
+          if (notDoneHabits.length > 0) weekklyHabitTooltip.push(["Not done", ...notDoneHabits.map((habit) => `• ${habit.title}`)].join("\n"));
 
           return (
-            <Fragment key={dayNumber}>
-              {isMonday && <div className={styles.weekNumber}>{getWeekNumber(cellDate)}</div>}
+            <div key={formatDate(firstDay)} className={styles.row}>
+              <div className={styles.weekNumber}>{getWeekNumber(firstDay)}</div>
 
-              <div
-                className={`${styles.day} ${isToday(cellDate, today) ? styles.currentDate : ""}`}
-                data-tooltip={getCompletionsText(completedHabits)}
-              >
-                {dayNumber}
-                <span className={`${styles.completionPercentage} ${getPercentageClass(percentage)}`}>
-                  {completedHabits.length > 0 ? `${dailyCompletionCount} / ${dailyHabits.length}` : isPast ? <FontAwesomeIcon icon={faClose} />: ""}
-                </span>
-              </div>
+              {week.map((day, index) => {
+                if (!day) return <div key={index} />;
 
-              {isRowEnd && (
-                <>
-                  {/* if the month ends mid-week, fill the rest of the row so the progress stays in the last column */}
-                  {Array.from({ length: 6 - column }, (_, k) => <div key={k} />)}
-                  {renderWeeklyProgress(cellDate)}
-                </>
+                const dateString = formatDate(day);
+
+                // the habits that were completed on this day
+                const completedHabits = completions
+                  .filter((completion) => completion.date === dateString)
+                  .map((completion) => habits.find((habit) => habit.id === completion.habitId))
+                  .filter((habit) => habit !== undefined);
+
+                // tooltip text: the completed habits, grouped by frequency (Daily, Weekly, Extra)
+                const completionsByDayTooltip = [];
+                for (const { label, frequency } of FREQUENCY_GROUPS) {
+                  const titles = completedHabits.filter((habit) => habit.frequency === frequency).map((habit) => `• ${habit.title}`);
+                  if (titles.length > 0) completionsByDayTooltip.push([label, ...titles].join("\n"));
+                }
+
+                // only daily habits that already existed on this day count
+                const dailyHabitsThatDay = dailyHabits.filter((habit) => habit.createdAt <= dateString);
+                const hasDailyHabits = dailyHabitsThatDay.length > 0;
+
+                const dailyDone = completedHabits.filter((habit) => habit.frequency === "Daily").length;
+                const percentage = hasDailyHabits ? Math.round((dailyDone / dailyHabitsThatDay.length) * 100) : 0; // decides the colour
+
+                return (
+                  <div
+                    key={dateString}
+                    className={`${styles.day} ${dateString === getToday() ? styles.currentDate : ""}`}
+                    data-tooltip={completionsByDayTooltip.join("\n\n")}
+                  >
+                    {day.getDate()}
+                    <span className={`${styles.completionPercentage} ${getPercentageClass(percentage)}`}>
+                      {hasDailyHabits && dailyDone > 0 && `${dailyDone} / ${dailyHabitsThatDay.length}`}
+                      {hasDailyHabits && dailyDone === 0 && dateString <= getToday() && <FontAwesomeIcon icon={faClose} />}
+                    </span>
+                  </div>
+                );
+              })}
+
+              {/* nothing to show without weekly habits, or for weeks that haven't started yet */}
+              {weeklyHabits.length > 0 && formatDate(monday) <= getToday() && (
+                <div className={styles.weekProgress} data-tooltip={weekklyHabitTooltip.join("\n\n")}>
+                  {doneHabits.length}/{weeklyHabits.length}
+                </div>
               )}
-            </Fragment>
+            </div>
           );
         })}
       </div>

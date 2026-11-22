@@ -21,9 +21,9 @@ export function HabitLogs() {
 
   const toggleCompleted = useHabitStore((state) => state.toggleCompleted);
   const currentWeekDays = getCurrentWeekDays();
-  const todayKey = getToday();
+  const today = getToday();
   
-  const [selectedDay, setSelectedDay] = useState(todayKey);
+  const [selectedDay, setSelectedDay] = useState(today);
   const [selectedList, setSelectedList] = useState("Daily")
 
   const dailyHabitCount = habits.filter((habit) => habit.frequency === "Daily").length;
@@ -42,13 +42,13 @@ export function HabitLogs() {
   const completedWeeklyHabits = habits.filter(
   (habit) => habit.frequency === "Weekly" && findCompletionThisWeek(habit, completions) !== undefined).length;
 
-	const lists: { id: Frequency; label: string }[] = [
-		{ id: "Daily", label: "Daily log (+10 coins)" },
-		{ id: "Weekly", label: "Weekly log (+50 coins)" },
-		{ id: "NotSpecified", label: "Extra logs (+100 coins)" },
+	const lists: { id: Frequency; label: string, value: number}[] = [
+		{ id: "Daily", label: "Daily log (+10 coins)", value: 10 },
+		{ id: "Weekly", label: "Weekly log (+50 coins)", value: 50 },
+		{ id: "NotSpecified", label: "Extra logs (+100 coins)", value: 100 },
 	]
 
-  //  e.g. "Completed 10.10., effect ends 17.10."
+  //  e.g. "Completed 10.10., need effect ends 17.10."
   function getCompletionData(habit: Habit, completion: HabitCompletion | undefined): string | undefined {
     if (!completion || habit.frequency !== "Weekly") return undefined;
 
@@ -59,7 +59,7 @@ export function HabitLogs() {
     const completedText = `${completedDate.getDate()}.${completedDate.getMonth() + 1}.`;
     const resetText = `${resetDate.getDate()}.${resetDate.getMonth() + 1}.`;
 
-    return `Completed ${completedText}, effect ends ${resetText}`;
+    return `Completed ${completedText}, need effect ends ${resetText}`;
   }
 
   const handleDeleteHabit = (id: number) => {
@@ -84,7 +84,7 @@ export function HabitLogs() {
             >
               <div className={styles.dayText}>{d}</div>
               <div className={styles.dayNumber}>{currentWeekDays[i].getDate()}</div>
-              {dayKey === todayKey && <div className={styles.dot}><FontAwesomeIcon icon={faCircle}></FontAwesomeIcon></div>}
+              {dayKey === today && <div className={styles.dot}><FontAwesomeIcon icon={faCircle}></FontAwesomeIcon></div>}
             </div>
           );
         })}
@@ -149,14 +149,16 @@ export function HabitLogs() {
 
                   {openFormId === null  && 
                     <Button variant="ghost" onClick={() => setOpenFormId(list.id)}>
-                      <FontAwesomeIcon icon={faPen}/>
+                      Add new habit<FontAwesomeIcon icon={faPen}/>
                     </Button>
                   }
 
                   <div className={styles.noteFooter}>
-                    {list.id == "Daily" && <div className={styles.completionRate}>Completed: {completedDailyHabits} /{dailyHabitCount}</div>}
-                    {list.id == "Weekly" && <div className={styles.completionRate}>Completed: {completedWeeklyHabits} / {weeklyHabitCount}</div>} 
-                    Coins earned: 
+                    {list.id == "Daily" && <span>Coins earned: {completedDailyHabits * lists[0].value}</span>}
+                    {list.id == "Weekly" && <span>Coins earned: {completedDailyHabits * lists[1].value}</span>}
+
+                    {list.id == "Daily" && <span>Completed: {completedDailyHabits} / {dailyHabitCount}</span>}
+                    {list.id == "Weekly" && <span>Completed: {completedWeeklyHabits} / {weeklyHabitCount}</span>} 
                   </div>
                 </div>
               </Note>
@@ -165,7 +167,11 @@ export function HabitLogs() {
         </div>
 
         <Note title="Summary">
-          <>total coins earned: </>
+          <div className={styles.summary}>
+            <span>Daily habits completed: <span className={styles.value}>{completedDailyHabits} / {dailyHabitCount}</span></span>
+            <span>Weekly habits completed: <span className={styles.value}>{completedWeeklyHabits} / {weeklyHabitCount}</span></span>
+            <span>Total coins earned: <span className={styles.value}>{completedDailyHabits * lists[0].value + completedDailyHabits * lists[1].value}</span></span>
+          </div>
         </Note>
       </Panel>
     </>

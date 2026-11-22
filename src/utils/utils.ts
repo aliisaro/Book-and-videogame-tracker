@@ -54,7 +54,7 @@ export function getCurrentWeekDays(): Date[] {
   return currentWeekDays;
 }
 
-// whether a completion still counts: weekly ones for 7 days (the need effect), all others only on the day they were done
+// whether a completion can still affect the need: weekly ones for 7 days, all others only on the day they were done
 function isActiveCompletion(habit: Habit, completion: HabitCompletion): boolean {
   const oldestCountingDay  = new Date();
 
@@ -99,17 +99,19 @@ export function findCompletionOnDay(habit: Habit, day: string, allCompletions: H
   return allCompletions.find((completion) => completion.habitId === habit.id && completion.date === day);
 }
 
-// a completion can only be removed on the day it was done (unless its reward was spent)
+// a completion can't be removed if it's in-game interaction was spent
 export function canRemoveCompletion(completion: HabitCompletion): boolean {
-  const canRemoveCompletion = completion.date === getToday() && !completion.used;
+  const canRemoveCompletion = !completion.used;
 
   return canRemoveCompletion;
 }
 
-// a habit can be ticked on today or an earlier day, not in the future. 
+// a habit can be ticked on today or an earlier day up until creation date, not in the future. 
 // A weekly habit can only be ticked once per Monday-Sunday week
 export function canAddCompletion(habit: Habit, date: string, allCompletions: HabitCompletion[]): boolean {
   if (date > getToday()) return false;
+  if (date < habit.createdAt) return false;
+
   if (habit.frequency !== "Weekly") return true;
 
   const weekStart = getWeekStart(date);

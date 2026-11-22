@@ -9,6 +9,7 @@ export type Habit = {
   title: string;
   need: NeedName;
   frequency: string;
+  createdAt: string; // "YYYY-MM-DD"
 };
 
 export type HabitCompletion = {
@@ -30,23 +31,23 @@ export const useHabitStore = create<HabitStore>()(
   persist(
     (set, get) => ({
       habits: [
-        { id: 1, title: "Good sleep",  need: "Energy", frequency: "Daily"},
-        { id: 2, title: "Healthy meal", need: "Satiety", frequency: "Daily"},
-        { id: 3, title: "Shower", need: "Hygiene", frequency: "Daily" },
-        { id: 4, title: "Cardio (1h+)", need: "Activity", frequency: "Daily"},
-        { id: 5, title: "Read / practice a skill", need: "Enrichment", frequency: "Daily" },
-        { id: 6, title: "Chat with someone", need: "Social", frequency: "Daily"},
-        { id: 7, title: "Wash dishes", need: "Environment", frequency: "Daily"},
-        { id: 8, title: "Brush teeth", need: "Hygiene", frequency: "Daily"},
-        { id: 9, title: "Chores", need: "Environment", frequency: "Weekly"},
-        { id: 10, title: "Go to social event", need: "Social", frequency: "Weekly"},
-        { id: 11, title: "Strength workout", need: "Activity", frequency: "Weekly"},
+        { id: 1, title: "Good sleep", need: "Energy", frequency: "Daily", createdAt: getToday()},
+        { id: 2, title: "Healthy meal", need: "Satiety", frequency: "Daily", createdAt: getToday()},
+        { id: 3, title: "Shower", need: "Hygiene", frequency: "Daily", createdAt: getToday()},
+        { id: 4, title: "Cardio (1h+)", need: "Activity", frequency: "Daily", createdAt: getToday()},
+        { id: 5, title: "Read / practice a skill", need: "Enrichment", frequency: "Daily", createdAt: getToday()},
+        { id: 6, title: "Chat with someone", need: "Social", frequency: "Daily", createdAt: getToday()},
+        { id: 7, title: "Wash dishes", need: "Environment", frequency: "Daily", createdAt: getToday()},
+        { id: 8, title: "Brush teeth", need: "Hygiene", frequency: "Daily", createdAt: getToday()},
+        { id: 9, title: "Chores", need: "Environment", frequency: "Weekly", createdAt: getToday()},
+        { id: 10, title: "Go to social event", need: "Social", frequency: "Weekly", createdAt: getToday()},
+        { id: 11, title: "Strength workout", need: "Activity", frequency: "Weekly", createdAt: getToday()},
       ],
 
       completions: [],
 
       addHabit: (title, need, frequency) => {
-        set((state) => ({habits: [...state.habits, { id: Date.now(), title, need, frequency }]}));
+        set((state) => ({habits: [...state.habits, { id: Date.now(), title, need, frequency, createdAt: getToday() }]}));
       },
 
       toggleCompleted: (habitId, date = getToday()) => {

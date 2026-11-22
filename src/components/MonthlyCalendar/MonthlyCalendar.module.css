@@ -11,15 +11,23 @@
   text-shadow: 1px 1px 0 black;
 }
 
+/* holds all the rows (the labels row + one row per week) */
 .calendaryBody {
-  display: grid;
-  grid-template-columns: 30px repeat(7, minmax(0, 1fr)) 50px;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   flex: 1;
   padding: 10px;
   text-align: center;
   gap: 4px;
+}
+
+/* one row: week number, 7 days, weekly progress */
+.row {
+  display: grid;
+  grid-template-columns: 30px repeat(7, minmax(0, 1fr)) 50px;
+  gap: 4px;
+  flex-shrink: 0; /* rows keep their height, the body scrolls instead */
 }
 
 .weekDay {
@@ -46,6 +54,7 @@
 }
 
 .weekProgress {
+  grid-column: 9; /* always the last column, even in a short last week */
   justify-self: center;
   align-self: center;
   display: flex;
