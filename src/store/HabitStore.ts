@@ -41,7 +41,11 @@ export const useHabitStore = create<HabitStore>()(
         { id: 8, title: "Brush teeth", need: "Hygiene", frequency: "Daily", createdAt: getToday()},
         { id: 9, title: "Chores", need: "Environment", frequency: "Weekly", createdAt: getToday()},
         { id: 10, title: "Go to social event", need: "Social", frequency: "Weekly", createdAt: getToday()},
-        { id: 11, title: "Strength workout", need: "Activity", frequency: "Weekly", createdAt: getToday()},
+        { id: 11, title: "Strength train", need: "Activity", frequency: "Weekly", createdAt: getToday()},
+        { id: 12, title: "Finish a book", need: "Enrichment", frequency: "Weekly", createdAt: getToday()},
+        { id: 13, title: "Finish a game", need: "Enrichment", frequency: "Weekly", createdAt: getToday()},
+        { id: 14, title: "Clean out fridge", need: "Environment", frequency: "Weekly", createdAt: getToday()},
+        { id: 15, title: "Clean out closet", need: "Environment", frequency: "Weekly", createdAt: getToday()},
       ],
 
       completions: [],
