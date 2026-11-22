@@ -17,7 +17,7 @@ export function MonthlyProgress({ year, month }: MonthlyProgressProps) {
 
   const dailyHabits = habits.filter((habit) => habit.frequency === "Daily");
   const weeklyHabits = habits.filter((habit) => habit.frequency === "Weekly");
-  const extraHabits = habits.filter((habit) => habit.frequency === "NoFrequency");
+  const extraHabits = habits.filter((habit) => habit.frequency === "NotSpecified");
 
   const dailyHabitsCompletedThisMonth = 
     completions.filter((completion) => completion.date.startsWith(monthStart) 
