@@ -21,7 +21,8 @@ export type HabitCompletion = {
 interface HabitStore {
   habits: Habit[];
   completions: HabitCompletion[];
-  addHabit: (title: string, need: NeedName, frequency: string) => void;
+  addHabit: (title: string, need: NeedName, frequency: string, createdAt: string) => void;
+  updateHabit: (id: number, title: string, need: NeedName, createdAt: string) => void;
   toggleCompleted: (habitId: number, date: string) => void;
   deleteHabit: (id: number) => void;
   spendCompletion: (need: NeedName) => number;
@@ -42,16 +43,22 @@ export const useHabitStore = create<HabitStore>()(
         { id: 9, title: "Chores", need: "Environment", frequency: "Weekly", createdAt: getToday()},
         { id: 10, title: "Go to social event", need: "Social", frequency: "Weekly", createdAt: getToday()},
         { id: 11, title: "Strength train", need: "Activity", frequency: "Weekly", createdAt: getToday()},
-        { id: 12, title: "Finish a book", need: "Enrichment", frequency: "Weekly", createdAt: getToday()},
-        { id: 13, title: "Finish a game", need: "Enrichment", frequency: "Weekly", createdAt: getToday()},
-        { id: 14, title: "Clean out fridge", need: "Environment", frequency: "Weekly", createdAt: getToday()},
-        { id: 15, title: "Clean out closet", need: "Environment", frequency: "Weekly", createdAt: getToday()},
+        { id: 12, title: "Finish a book", need: "Enrichment", frequency: "NoFrequency", createdAt: getToday()},
+        { id: 13, title: "Finish a game", need: "Enrichment", frequency: "NoFrequency", createdAt: getToday()},
+        { id: 14, title: "Clean out fridge", need: "Environment", frequency: "NoFrequency", createdAt: getToday()},
+        { id: 15, title: "Clean out closet", need: "Environment", frequency: "NoFrequency", createdAt: getToday()},
       ],
 
       completions: [],
 
-      addHabit: (title, need, frequency) => {
-        set((state) => ({habits: [...state.habits, { id: Date.now(), title, need, frequency, createdAt: getToday() }]}));
+      addHabit: (title, need, frequency, createdAt) => {
+        set((state) => ({habits: [...state.habits, { id: Date.now(), title, need, frequency, createdAt }]}));
+      },
+
+      updateHabit: (id, title, need, createdAt) => {
+        set((state) => ({
+          habits: state.habits.map((habit) => (habit.id === id ? { ...habit, title, need, createdAt } : habit)),
+        }));
       },
 
       toggleCompleted: (habitId, date = getToday()) => {

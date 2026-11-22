@@ -8,7 +8,7 @@ import { useHabitStore, type HabitCompletion, type Habit } from "../../../store/
 import { findActiveCompletion, findCompletionThisWeek, findCompletionOnDay, canAddCompletion, canRemoveCompletion, formatDate, getToday, parseDate } from "../../../utils/utils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCircle, faEraser, faPen } from "@fortawesome/free-solid-svg-icons";
-import { AddHabitForm } from "../AddHabitForm/AddHabitForm";
+import { HabitForm } from "../HabitForm/HabitForm";
 import type { Frequency } from "../../../game/constants";
 import { showToast } from "../../UI/Toast/Toast";
 
@@ -31,7 +31,10 @@ export function HabitLogs() {
 
   // which note currently shows its add form (only one at a time)
   const [openFormId, setOpenFormId] = useState<string | null>(null);
-  
+
+  // the habit that is currently being edited (its row shows the form instead)
+  const [editingHabitId, setEditingHabitId] = useState<number | null>(null);
+
   // all daily completions for a speficic date
   const completedDailyHabits = 
     completions.filter((completion) => completion.date === selectedDay)
@@ -119,6 +122,10 @@ export function HabitLogs() {
                     // the need effect can outlast the tick, so the info comes from the latest active completion
                     const completionData = getCompletionData(habit, findActiveCompletion(habit, completions));
 
+                    if (editingHabitId === habit.id) {
+                      return <HabitForm key={habit.id} frequency={list.id} habit={habit} onCancel={() => setEditingHabitId(null)} />;
+                    }
+
                     return (
                       <div key={habit.id} className={styles.habitRow}>
 
@@ -136,6 +143,10 @@ export function HabitLogs() {
                           onChange={() => toggleCompleted(habit.id, selectedDay)}
                         />
 
+                        <Button variant="ghost" onClick={() => { setOpenFormId(null); setEditingHabitId(habit.id); }}>
+                          <FontAwesomeIcon icon={faPen} />
+                        </Button>
+
                         <Button variant="ghost" onClick={() => handleDeleteHabit(habit.id)}>
                           <FontAwesomeIcon icon={faEraser} />
                         </Button>
@@ -144,11 +155,11 @@ export function HabitLogs() {
                   })}
 
                   {openFormId === list.id &&
-                    <AddHabitForm frequency={list.id} onCancel={() => setOpenFormId(null)} />
+                    <HabitForm frequency={list.id} onCancel={() => setOpenFormId(null)} />
                   }
 
-                  {openFormId === null  && 
-                    <Button variant="ghost" onClick={() => setOpenFormId(list.id)}>
+                  {openFormId === null  &&
+                    <Button variant="ghost" onClick={() => { setEditingHabitId(null); setOpenFormId(list.id); }}>
                       Add new habit<FontAwesomeIcon icon={faPen}/>
                     </Button>
                   }
