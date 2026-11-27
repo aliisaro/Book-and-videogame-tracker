@@ -1,0 +1,76 @@
+.libraryContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 10px;
+  height: 100%;
+}
+
+.libraryNav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex-wrap: wrap;
+  border-radius: 8px;
+  background-color: var(--base);
+  box-sizing: border-box;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.libraryNav .radio {
+  text-align: center;
+}
+
+.libraryNav .radio input {
+  display: none;
+}
+
+.libraryNav .radio .sectionName {
+  display: block;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 6px 0;
+  color: var(--textColor);
+  transition: all .15s ease-in-out;
+}
+
+.libraryNav .radio input:checked + .sectionName {
+  background-color: #ffffff;
+  font-weight: 600;
+}
+
+.libraryItems {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  justify-content: start;
+  align-content: start;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.libraryTop,
+.searchAndGenre {
+  display: flex;
+  cursor: default;
+  width: 100%;
+  gap: 4px;
+}
+
+.libraryTop {
+  flex-wrap: wrap;
+}
+
+.searchAndGenre {
+  width: auto;
+  flex: 1 1 250px;
+}
+
+.statusButtons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}

@@ -1,1 +1,1 @@
-# React + TypeScript + Vite + Zustand
+# React + TypeScript + Vite + Zustand + PWA

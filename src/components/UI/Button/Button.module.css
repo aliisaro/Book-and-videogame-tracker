@@ -20,6 +20,15 @@
   filter: brightness(0.8);
 }
 
+.accent {
+  background: var(--accent);
+}
+
+.secondary {
+  background: var(--secondary);
+  color: var(--text-color);
+}
+
 .ghost {
   background: none;
   border: none;

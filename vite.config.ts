@@ -8,8 +8,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'Habit tracker game',
-        short_name: 'Habit tracker game',
+        name: 'Library app',
+        short_name: 'Library',
         display: 'standalone', // no browser search bar / toolbar when launched from the home screen
         orientation: 'portrait',
         start_url: '/',

@@ -1,0 +1,11 @@
+.statistics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: color-mix(in srgb, var(--accent) 70%, white);
+  text-shadow: 0 0 3px var(--accent), 0 0 8px var(--accent);
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+  overflow: auto;
+}

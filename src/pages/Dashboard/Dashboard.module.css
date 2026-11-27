@@ -1,0 +1,16 @@
+.dashboardContainer {
+  display: grid;
+  grid-template-rows: auto min-content;
+  gap: 10px;
+  height: 100%;
+}
+
+.dashboardContainer h2, h3 {
+  color: white;
+  text-shadow: 1px 1px black;
+}
+
+.activeItem {
+  flex: 1;
+  padding: 10px;
+}

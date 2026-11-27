@@ -1,6 +1,8 @@
 .backdrop {
   position: fixed;
   inset: 0;
+  margin: 0 auto;
+  max-width: var(--app-max-width);
   z-index: 1000;
   display: grid;
   place-items: center; 
@@ -14,16 +16,6 @@
 
 .header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   margin-bottom: 10px;
-}
-
-.header h3 {
-  color: var(--text-color);
-  margin: 0;
-}
-
-.content {
-  padding: 8px 10px 10px 10px;
 }

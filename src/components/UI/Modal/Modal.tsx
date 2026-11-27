@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import styles from "./Modal.module.css";
 import { Panel } from "../Panel/Panel";
 import { Button } from "../Button/Button";
@@ -11,9 +12,9 @@ interface ModalProps {
 }
 
 export function Modal({ title, onClose, children }: ModalProps) {
-  return (
+  return createPortal(
     <div className={styles.backdrop} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()} role="dialog" aria-label={title}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()} aria-label={title}>
         <Panel variant="default">
           <div className={styles.header}>
             <h3>{title}</h3>
@@ -25,6 +26,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
           </div>
         </Panel>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

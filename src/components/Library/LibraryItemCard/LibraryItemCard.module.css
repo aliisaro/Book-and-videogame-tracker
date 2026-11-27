@@ -1,0 +1,49 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-align: left;
+  box-shadow:  2px 3px var(--text-color);
+  background-color: black;
+  color: white;
+  cursor: pointer;
+  border: 1px solid black;
+}
+
+.item img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.deleteButton, .addButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: none;
+}
+
+.deleteButton:hover, .addButton:hover{
+  color: var(--accent);
+}
+
+.status {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  color: black;
+  padding: 2px;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+/* currently reading/playing */
+.active {
+  align-self: start;    /* don't stretch to the row height */
+  justify-self: start;  /* don't stretch to the column width */
+}
+
+.active img {
+  width: 100px;
+}

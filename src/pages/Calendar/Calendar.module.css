@@ -1,6 +1,0 @@
-.calendarContainer {
-  display: grid;
-  grid-template-rows: min-content auto;
-  gap: 10px;
-  height: 100%;
-}

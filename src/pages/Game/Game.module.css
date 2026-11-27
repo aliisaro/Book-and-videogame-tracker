@@ -1,7 +1,0 @@
-.gameContainer {
-  display: grid;
-  gap: 8px;
-  height: 100%; 
-  grid-template-columns: minmax(0, 1fr); /* the panel can't grow wider than the page */
-  grid-template-rows: 1fr; /* the panel stretches to fill the space above the nav */
-}
