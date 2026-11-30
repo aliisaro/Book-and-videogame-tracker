@@ -1,0 +1,170 @@
+.calendarContainer {
+  display: grid;
+  gap: 10px;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.topRow h3 {
+  font-weight: 700;
+  color: var(--contrast);
+}
+
+.week {
+  font-size: 14px;
+  color: var(--contrast);
+}
+
+.buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.middleRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  padding: 0;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--contrast);
+}
+
+.card:nth-child(1) {
+  background-color: var(--accent);
+}
+
+.card:nth-child(2) {
+  background-color: var(--contrast);
+  color: white;
+}
+
+.card:nth-child(3) {
+  background-color: var(--blue);
+}
+
+.card > span:first-child {
+  font-size: 12px;
+  width: min-content;
+}
+
+.value {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.unit {
+  font-size: 12px;
+}
+
+.number {
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.readAndFreeze {
+  display: flex;
+  justify-content: space-between;
+}
+
+.freezeButton {
+  color: var(--blue);
+}
+
+.checkmarkContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;  
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  gap: 6px;
+}
+
+/* hide default checkbox */
+.checkmarkContainer input {
+  display: none;
+}
+
+/* empty box */
+.checkmark {
+  position: relative;
+  flex-shrink: 0;
+  height: 16px;
+  width: 16px;
+  border: 2px solid var(--contrast);
+  background-color: white;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.checkmarkContainer input:checked ~ .checkmark::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 3px;
+  height: 7px;
+  border: solid var(--green);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkmarkContainer input:disabled ~ .checkmark {
+  opacity: 0.4;
+}
+
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.date, .selectedDate {
+  width: 100%;
+  padding: 4px;
+  border-radius: 8px;
+  text-align: center;
+  color: grey;
+  background-color: var(--base);
+  border: solid 2px #c6c6c65f;
+}
+
+.date:hover {
+  cursor: pointer;
+  border: 2px solid var(--contrast);
+}
+
+.dayText {
+  font-size: 12px;
+}
+
+.dayNumber {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--contrast);
+}
+
+.selectedDate {
+  border: 2px solid var(--contrast);
+}
+
+.today {
+  color: white;
+  background: var(--accent);
+}
+
+.icon {
+  font-size: 10px;
+}

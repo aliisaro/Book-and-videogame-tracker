@@ -1,0 +1,96 @@
+.activeItemContainer {
+  display: grid;
+  gap: 10px;
+  flex: 1;
+  color: var(--contrast);
+}
+
+.activeItem {
+  display: grid;
+  grid-template-columns: min-content minmax(0, 1fr) min-content;
+  gap: 10px;
+}
+
+.activeItemContainer h3 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pagesCount {
+  font-size: 12px;
+}
+
+/* the cover card */
+.activeItem > :first-child {
+  align-self: start;
+  justify-self: start;
+}
+
+.activeItem > :first-child img {
+  width: 100px;
+}
+
+.itemData {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  padding: 10px 6px;
+  justify-content: flex-start;
+}
+
+.itemData label:first-child { 
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.itemData label { 
+  font-weight: bold;
+}
+
+.itemData span { 
+  color: #626262;
+}
+
+.itemData .separator { 
+  border-bottom: solid 1px #626262;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+.progress {
+  display: grid;
+  grid-template-rows: auto 30px;
+  align-content: center;
+  justify-items: center; 
+  gap: 10px;
+  height: 100%;
+  margin: auto;
+}
+
+.progress span {
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.indexDots {
+  display: flex;
+  align-items: center; 
+  gap: 20px;
+  margin: auto;  
+}
+
+.dot {
+  padding: 6px;
+  border-radius: 50%;
+  border: none;
+  background-color: #b9b9b9;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}

@@ -26,6 +26,8 @@ export type LibraryItem = {
   coverUrl: string;
   title: string;
   creator: string;
+  description: string;
+  year: number | null;
   mediaType: MediaType;
   pagesRead: number;
   totalPages: number;
@@ -38,7 +40,7 @@ export type LibraryItem = {
   goalDate: string | null;
 };
 
-export type NewLibraryItem = Pick<LibraryItem, "externalId" | "coverUrl" | "title" | "creator" | "mediaType">;
+export type NewLibraryItem = Pick<LibraryItem, "externalId" | "coverUrl" | "title" | "creator" | "description" | "year" | "mediaType">;
 
 export type LibraryItemUpdate = Partial<Pick<LibraryItem, "pagesRead" | "totalPages" | "completionPercentage" | "genre" | "status" | "isCurrent" | "startDate" | "finishDate" | "goalDate">>;
 

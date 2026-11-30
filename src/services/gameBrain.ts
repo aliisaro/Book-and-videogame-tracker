@@ -1,9 +1,17 @@
 // GameBrain (https://gamebrain.co/api)
 import type { NewLibraryItem } from "../store/LibraryStore";
-// requests go through api/gamebrain.ts, which adds the API key
 
-type GameBrainSearchResult = { id: number; name: string; image?: string | null };
-type GameBrainGame = { developer?: string | null };
+type GameBrainSearchResult = { 
+  id: number; 
+  name: string; 
+  image?: string | null
+  short_description?: string;
+  year?: number;
+};
+
+type GameBrainGame = { 
+  developer?: string | null;
+};
 
 async function gameBrainFetch<T>(params: string): Promise<T> {
   const response = await fetch(`/api/gamebrain?${params}`);
@@ -19,6 +27,8 @@ export async function searchGames(term: string): Promise<NewLibraryItem[]> {
     coverUrl: game.image ?? "",
     title: game.name,
     creator: "", // search results have no developer; it's looked up when the game is added
+    description: game.short_description ?? "",
+    year: game.year ?? null,
     mediaType: "Videogame",
   }));
 }

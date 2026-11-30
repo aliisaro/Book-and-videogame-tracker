@@ -4,7 +4,8 @@
   min-height: 0;
   border-radius: 8px;
   box-shadow: var(--shadow);
-  padding: 10px;
+  padding: 14px;
+  border: var(--light-border);
 }
 
 .content {
@@ -17,20 +18,12 @@
 .glass {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: var(--light-border);
-}
-
-.solid {
-  background: var(--gradient);
 }
 
 .default {
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, #f3aeba 80%, transparent),
-    color-mix(in srgb, #a2a2ea 80%, transparent)
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: var(--light-border);
+  background: var(--base);
+}
+
+.secondary {
+  background: var(--secondary);
 }

@@ -1,26 +1,18 @@
 .progressBar {
   display: flex;
-  align-items: center;
-  border: 1px solid green;
-  border-radius: 6px;
-  background: #000;
-  box-shadow:
-    inset 1px 1px 3px #000000e6,
-    1px 1px 0 #ffffff59;
+  height: 8px;
+  border-radius: 8px;
+  background: #8f8f8f5e;
+  overflow: hidden; 
 }
 
 .block {
   flex: 1;
-  height: 4px;
-  background-color: var(--neon-green);
-  box-shadow:
-    0 0 4px var(--neon-green),
-    0 0 8px var(--neon-green);
+  background-color: var(--green);
 }
 
 .blockEmpty {
-  height: 4px;
   flex: 1;
-  background: #043510;
+  background: #8f8f8f5e;
   transition: background 0.2s, box-shadow 0.2s;
 }

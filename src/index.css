@@ -74,8 +74,9 @@ button:hover {
   cursor:pointer;
 }
 
-input[type="text"],
-select {
+select, 
+input[type=date],
+input[type=number] {
   height: 20px;
   padding: 12px;
   border-radius: 8px;
@@ -85,90 +86,38 @@ select {
   font-size: 12px;
 }
 
-input[type="text"] {
-  width: 100%;
-  max-width: 400px;
-}
 
-select {
+select, 
+input[type=date], 
+input[type=number] {
   box-sizing: border-box;
   height: 25px;
   padding: 0 8px;
   cursor: pointer;
 }
 
-input[type="text"]:focus,
-select:focus {
+select:focus, 
+input[type=date], 
+input[type=number] {
   border: 1px solid grey;
   outline: none;
 }
 
-/* a tick that can be changed */
-input[type="checkbox"] {
-  cursor: pointer;
-}
-
-/* a tick that can't be changed */
-input[type="checkbox"]:disabled {
-  cursor: not-allowed;
-}
-
-/* icons are pixel art, keep their pixels sharp when scaled up */
-img[src*="/icons/"] {
-  image-rendering: pixelated;
-}
-
 :root {
-  --neon-red: #ff0080;
-  --neon-orange: #ff7f00;
-  --neon-yellow: #d4ff00;
-  --neon-green: #39ff14;
-  --neon-blue: #4e71ff;
-  --neon-pink: #ff23ff;
-  --neon-purple: #8e3dff;
-  --neon-turqoise: #00ffff;
-
   --app-min-width: 360px;
   --app-max-width: 420px;
 
-  --base: #eaedfd;
+  --base: #ebecfc;
   --accent: #ddadf2;
   --secondary: #E3F2DD;
-  --text-color: rgb(61, 44, 44);
-  --shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
-  --dark-border: 1px solid rgba(4, 4, 4, 0.5);
-  --light-border: 1px solid rgba(255, 255, 255, 0.5);
+  --contrast: #3d2c2c;
+  --shadow: 2px 2px 10px #00000080;
+  --dark-border: 1px solid #04040480;
+  --light-border: 1px solid #ffffff80;
   --glowy-shadow: 0 0 4px white, inset 0 0 4px white;
-  --box-shadow-button: inset 0px 0px 0px 1px #fdfdfd;
-  --gradient: linear-gradient(0deg, #c3cce7 90%, white 100%);
-  --button-gradient: linear-gradient(white, #c3cce7 50%, #c3cce7 75%, #c3cce7 90%, white);
-}
 
-/* need color */
-.Energy {
-  color: var(--neon-yellow);
-}
-
-.Satiety {
-  color: var(--neon-orange);
-}
-
-.Hygiene {
-  color: var(--neon-turqoise);
-}
-
-.Activity {
-  color: var(--neon-blue);
-}
-
-.Enrichment {
-  color: var(--neon-purple);
-}
-
-.Social {
-  color: var(--neon-pink);
-}
-
-.Environment {
-  color: var(--neon-green);
+  --green: #39fe39;
+  --yellow: #d8fa41;
+  --red:#ff7994;
+  --blue: #6bcbff;
 }

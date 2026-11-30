@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import styles from "./Panel.module.css";
 
 type PanelProps = {
-  variant?: "solid" | "glass" | "default";
+  variant?: "glass" | "default" | "secondary";
   className?: string;
   children: ReactNode;
 };

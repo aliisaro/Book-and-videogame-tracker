@@ -1,8 +1,8 @@
 .wheel {
   --size: 100px;
-  --thickness: 14px;
-  --color: var(--neon-green);
-  --empty-color: #e3e3e35e;
+  --thickness: 12px;
+  --color: var(--green);
+  --empty-color: #8f8f8f5e;
 
   width: var(--size);
   align-self: center;  
@@ -10,10 +10,8 @@
   display: grid;
   place-content: center;
   position: relative;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: bold;
-  color: white;
-  text-shadow: 1px 1px black;
 }
 
 .wheel::before {

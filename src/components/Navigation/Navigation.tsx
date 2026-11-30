@@ -11,7 +11,7 @@ export function Navigation() {
   ]
   
   return (
-    <nav>
+    <div className={styles.nav}>
       <Panel variant="glass">
         <div className={styles.navLinks}>
           {navItems.map((item) => (
@@ -21,6 +21,6 @@ export function Navigation() {
           ))}
         </div>
       </Panel>
-    </nav>
+    </div>
   );
 }

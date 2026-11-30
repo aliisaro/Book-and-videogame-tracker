@@ -1,0 +1,212 @@
+import styles from "./EditLibraryItemForm.module.css";
+import { Button } from "../UI/Button/Button";
+import { ProgressBar } from "../UI/ProgressBar/ProgressBar";
+import { useState } from "react";
+import { useLibraryStore, type LibraryItemUpdate } from "../../store/LibraryStore";
+import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../store/LibraryStore";
+import { showToast } from "../UI/Toast/showToast";
+import { confirmDialog } from "../UI/ConfirmDialog/ConfirmDialog";
+
+const MAX_CURRENT_ITEMS = 3;
+
+export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
+  const genres = item.mediaType === "Book" ? bookGenres : gameGenres;
+  const deleteLibraryItem = useLibraryStore((state) => state.deleteLibraryItem);
+  const updateLibraryItem = useLibraryStore((state) => state.updateLibraryItem);
+
+  const [changes, setChanges] = useState<LibraryItemUpdate>({});
+  const form = { ...item, ...changes };
+
+  const bookCompletionPercentage = form.totalPages > 0
+    ? Math.min(100, Math.round((form.pagesRead / form.totalPages) * 100))
+    : 0;
+    
+
+  const libraryItems = useLibraryStore((state) => state.libraryItems);
+  const currentCount = libraryItems.filter((other) => other.mediaType === item.mediaType && other.isCurrent && other.id !== item.id).length;
+  const limitReached = !item.isCurrent && currentCount >= MAX_CURRENT_ITEMS;
+
+  const change = (update: LibraryItemUpdate) => setChanges((previous) => ({ ...previous, ...update }));
+  
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (form.isCurrent && limitReached) {
+      showToast({ title: `You can only have ${MAX_CURRENT_ITEMS} current items`, type: "error" });
+      return;
+    }
+
+    let status = form.status;
+    if (form.finishDate) status = "Finished";
+    else if (form.isCurrent && status === "NotStarted") status = "Started";
+ 
+    updateLibraryItem(item.id, { ...changes, status });
+    showToast({ title: "Item updated", type: "success" });
+    setChanges({});
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      const ok = await confirmDialog({title: "Delete item", message: "Are you sure you want to delete this from your library?", confirmLabel: "Delete"});
+      if (!ok) return;
+      await deleteLibraryItem(id);
+      showToast({ title: "Item deleted from library!", type: "success" });
+    } catch (error) {
+      console.error(error);
+      showToast({ title: "Failed deleting item from library...",type: "error"});
+    }
+  };
+
+  return (
+    <div>
+      <div className={styles.coverAndInfo}>
+        <img src={item.coverUrl}></img>
+        <ul>
+          <li>{item.creator}</li>
+          <li>{item.year}</li>
+          <li>{item.description}</li>
+        </ul>
+      </div>
+
+      <form className={styles.formContainer} onSubmit={handleSubmit}>
+        
+        <div className={styles.radioWrapper}>
+          <label className={styles.fieldLabel}>Current</label>
+
+          <label className={styles.radio} >
+            <input 
+              id="active-yes" 
+              type="radio" 
+              name="active"
+              checked={form.isCurrent}
+              onChange={() => change({ isCurrent: true })}
+            />
+            <span>Yes</span>
+          </label>
+
+          <label className={styles.radio}>
+            <input 
+              id="active-no" 
+              type="radio" 
+              name="active" 
+              checked={!form.isCurrent}
+              onChange={() => change({ isCurrent: false })}
+            />
+            <span>No</span>
+          </label>
+        </div>
+
+        {item.mediaType === "Book" && 
+          <div className={styles.progressWrapper}>
+            <label className={styles.fieldLabel}>Progress</label>
+            <ProgressBar value={bookCompletionPercentage}/>
+          </div>
+        }
+
+        {item.mediaType === "Book" && 
+          <div className={styles.wrapper}>
+            <div>
+              <label className={styles.fieldLabel}> Pages read</label>
+              <input 
+                type="number" 
+                min={0} 
+                value={form.pagesRead} 
+                onChange={(e) => change({ pagesRead: e.target.valueAsNumber || 0 })}
+              />
+            </div>
+
+            <div>
+              <label className={styles.fieldLabel}> Total pages</label>
+              <input 
+                type="number" 
+                min={0} 
+                value={form.totalPages} 
+                onChange={(e) => 
+                change({ totalPages: e.target.valueAsNumber || 0 })}
+              />
+            </div>
+          </div>
+        }
+
+        
+        {item.mediaType === "Videogame" && 
+          <div className={styles.progressWrapper}>
+            <label className={styles.fieldLabel}>Progress</label>
+            <ProgressBar value={form.completionPercentage}/>
+          </div>
+        }
+
+        <div className={styles.wrapper}>
+          <div>
+            <label className={styles.fieldLabel}>Genre</label>
+            <select value={form.genre ?? ""} onChange={(e) => change({ genre: e.target.value || null })}>
+              <option value="">None</option>
+
+              {genres.map((genreOption) => (
+                <option key={genreOption} value={genreOption}>
+                  {genreOption}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className={styles.fieldLabel}>Status</label>
+            <select value={form.status} onChange={(e) => change({ status: e.target.value as ProgressStatus })}>
+              <option value="NotStarted">Not started</option>
+              <option value="Started">Started</option>
+              <option value="Finished">Finished</option>
+            </select>
+          </div>
+        </div>
+
+        <div className={styles.wrapper}>
+          {item.mediaType === "Videogame" && 
+            <div>
+              <label className={styles.fieldLabel}>Completion %</label>
+                <input 
+                  type="number" 
+                  min={0} 
+                  max={100} 
+                  value={form.completionPercentage} 
+                  onChange={(e) => change({ completionPercentage: e.target.valueAsNumber || 0 })}
+                />
+            </div>
+          }
+            <div>
+              <label className={styles.fieldLabel}> Start date</label>
+              <input 
+                type="date"
+                value={form.startDate ?? ""} 
+                onChange={(e) => change({ startDate: e.target.value || null })} 
+              />
+            </div>
+            
+            <div>
+              <label className={styles.fieldLabel}> Finish date</label>
+              <input 
+                type="date" 
+                value={form.finishDate ?? ""} 
+                onChange={(e) => change({ finishDate: e.target.value || null })} 
+              />
+            </div>
+
+            <div>
+              <label className={styles.fieldLabel}> Goal date</label>
+              <input 
+                type="date" 
+                value={form.goalDate ?? ""} 
+                onChange={(e) => change({ goalDate: e.target.value || null })} 
+              />
+            </div>
+        </div>
+
+        <div className={styles.buttons}>
+          <Button variant="ghost" type="button" onClick={() => handleDelete(item.id)}>Delete</Button>
+
+          <Button type="submit">Save</Button>
+        </div>
+      </form>
+    </div>
+  );
+}

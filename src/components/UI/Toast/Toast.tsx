@@ -1,20 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Toast.module.css";
-
-type ToastData = {
-  title: string;
-  message?: string;
-  type?: "success" | "error" | "info" | "warning";
-  duration?: number;
-};
-
-const TOAST_EVENT = "show-toast";
-
-// call this from anywhere in the app: showToast({ title: "Saved", type: "success" })
-export function showToast(toast: ToastData) {
-  window.dispatchEvent(new CustomEvent<ToastData>(TOAST_EVENT, { detail: toast }));
-}
+import { TOAST_EVENT, type ToastData } from "./showToast";
 
 export function Toast() {
   const [toast, setToast] = useState<ToastData | null>(null);

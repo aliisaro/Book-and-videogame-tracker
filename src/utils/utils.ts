@@ -35,9 +35,10 @@ export function getWeekNumber(today = new Date()): number {
   return Math.floor(dayOfYear / 7) + 1;
 }
 
-// returns the 7 days (Monday to Sunday) of the current week
-export function getCurrentWeekDays(): Date[] {
+// returns the 7 days (Monday to Sunday) of the current week, or of an earlier one (weeksAgo = 1 is last week)
+export function getCurrentWeekDays(weeksAgo = 0): Date[] {
   const monday = getMonday(new Date());
+  monday.setDate(monday.getDate() - weeksAgo * 7);
 
   // build the week: Monday + 0 days, Monday + 1 day, ... Monday + 6 days
   const currentWeekDays: Date[] = [];
@@ -49,4 +50,49 @@ export function getCurrentWeekDays(): Date[] {
   }
 
   return currentWeekDays;
+}
+
+// consecutive read days ending today, or yesterday if today isn't marked yet
+export function getStreak(daysRead: string[], frozenDays: string[]): number {
+  const readingDays = new Set(daysRead);
+  const freezedDays = new Set(frozenDays);
+
+  const day = new Date();
+  const today = getToday();
+
+  // streak remains today unless yesterdays reading  wasn't toggled or freezed
+  if (!readingDays.has(today) && !freezedDays.has(today) ) {
+    day.setDate(day.getDate() - 1); // start counting from yesterday
+  }
+  
+  let streak = 0;
+  while (readingDays.has(formatDate(day)) || freezedDays.has(formatDate(day))) {
+    streak++;
+    day.setDate(day.getDate() - 1);
+  }
+  return streak;
+}
+
+export function getBestStreak(daysRead: string[], frozenDays: string[]): number {
+  const days = [...new Set([...daysRead, ...frozenDays])].sort();
+
+  let current = 0;
+  let best = 0;
+  let expected = "";
+
+  for (const date of days) {
+    if (date === expected) {
+      current++
+    } else {
+      current = 1; 
+    }
+
+    best = Math.max(best, current);
+
+    const next = new Date(`${date}T00:00`);
+    next.setDate(next.getDate() + 1);
+    expected = formatDate(next);
+  }
+
+  return best;
 }

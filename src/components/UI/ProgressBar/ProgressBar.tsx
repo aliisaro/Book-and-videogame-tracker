@@ -1,13 +1,13 @@
 import styles from "./ProgressBar.module.css";
 import { useState, useEffect } from "react";
 
-interface ProgressBarProps {
+type ProgressBarProps = {
   value: number;
 }
 
 export function ProgressBar({ value }: ProgressBarProps) {
-  const totalBlocks = 10;
-  const filledBlocks = Math.floor(value / 10);
+  const totalBlocks = 100;
+  const filledBlocks = Math.floor(value);
   const [shownBlocks, setShownBlocks] = useState(0);
 
   useEffect(() => {

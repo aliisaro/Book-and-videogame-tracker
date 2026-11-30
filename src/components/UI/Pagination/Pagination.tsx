@@ -1,5 +1,5 @@
 import styles from "./Pagination.module.css";
-
+import { Button } from "../Button/Button";
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
@@ -17,12 +17,9 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
 
 	return (
     <div className={styles.paginationContainer}>
-      <button
-        onClick={() => handleClick(currentPage - 1)}
-        disabled={currentPage === 1}
-      >
+      <Button disabled={currentPage === 1}  onClick={() => handleClick(currentPage - 1)}>
         Prev
-      </button>
+      </Button>
 
       {Array.from({ length: totalPages }, (_, index) => (
         <button
@@ -34,12 +31,9 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         </button>
       ))}
 
-      <button
-        onClick={() => handleClick(currentPage + 1)}
-        disabled={currentPage === totalPages}
-      >
+      <Button disabled={currentPage === totalPages} onClick={() => handleClick(currentPage + 1)}>
         Next
-      </button>
+      </Button>
     </div>
   );
 }

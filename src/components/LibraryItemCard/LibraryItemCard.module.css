@@ -1,0 +1,70 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 4px 4px 1px var(--contrast);
+  border: solid 2px var(--contrast);
+  overflow: hidden;
+}
+
+.item img {
+  object-fit: cover;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+  background: url("../../assets/icons/book.png") center / cover; /* shown while the cover loads */
+}
+
+.item:hover img {
+  transform: scale(1.1);
+}
+
+.addButton, .status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 10px 0px 4px 0px;
+  font-size: 12px;
+  background-color: var(--accent);
+  color: var(--contrast);
+  z-index: 1; 
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(0, 0, 0, 0.494);
+  color: white;
+}
+
+.dot {
+  flex-shrink: 0;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
+
+span[id="Started"],
+span[id="NotStarted"],
+span[id="Finished"] {
+  opacity: 0.8;
+}
+
+span[id="Started"] {
+  background-color: var(--yellow);
+}
+
+span[id="Finished"] {
+  background-color: var(--green);
+}
+
+span[id="NotStarted"] {
+  background-color: var(--red);
+}

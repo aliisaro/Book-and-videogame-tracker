@@ -7,10 +7,10 @@
   display: grid;
   place-items: center; 
   background: rgba(0, 0, 0, 0.4);
+  color: var(--contrast);
 }
 
 .modal {
-  width: 90%;
   width: 80%;
 }
 

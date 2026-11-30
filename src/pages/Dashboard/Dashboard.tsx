@@ -1,30 +1,22 @@
 import styles from "./Dashboard.module.css"
-import { Panel } from "../../components/UI/Panel/Panel";
-import { ActiveLibraryItem } from "../../components/Library/ActiveLibraryItem/ActiveLibraryItem";
-import { LibraryStatistics } from "../../components/Library/LibraryStatistics/LibraryStatistics";
+import { useState } from "react";
+import { ActiveLibraryItem } from "../../components/ActiveLibraryItem/ActiveLibraryItem";
+import { WeeklyCalendar } from "../../components/WeeklyCalendar/WeeklyCalendar";
+import { getToday } from "../../utils/utils";
 
 export function Dashboard() {
+  const today = getToday();
+  const [selectedDay, setSelectedDay] = useState(today);
 
   return (
     <div className={styles.dashboardContainer}>
-      <Panel variant="glass">
-        <h2>Dashboard</h2>
-        <LibraryStatistics></LibraryStatistics>
-      </Panel>
+      <h1>Dashboard</h1>
 
-      <Panel>
-        <h3>Currently reading</h3>
+      <WeeklyCalendar selectedDay={selectedDay} onSelectDay={setSelectedDay} />
 
-        <div className={styles.activeItem}>
-          <ActiveLibraryItem mediaType="Book"/>
-        </div>
+      <ActiveLibraryItem mediaType="Book"/>
 
-        <h3>Currently playing</h3>
-
-        <div className={styles.activeItem}>
-          <ActiveLibraryItem mediaType="Videogame"/>
-        </div>
-      </Panel>
+      <ActiveLibraryItem mediaType="Videogame"/>
     </div>
   );
 }

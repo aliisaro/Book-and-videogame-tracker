@@ -9,7 +9,15 @@
   background: var(--accent);
 }
 
+.button:disabled,
+.button:disabled:hover {
+  cursor: default;
+  opacity: 0.5;
+  filter: none;
+}
+
 .default {
+  background: var(--accent);
   border-radius: 8px;
   color: white;
   padding: 4px 6px 4px 6px;
@@ -20,22 +28,11 @@
   filter: brightness(0.8);
 }
 
-.accent {
-  background: var(--accent);
-}
-
-.secondary {
-  background: var(--secondary);
-  color: var(--text-color);
-}
-
 .ghost {
   background: none;
   border: none;
   color: black;
 }
-
-.ghost:hover,
-.ghost.active {
-  color: var(--neon-red);
+.ghost:hover, .ghost.active {
+  color: var(--accent);
 }
