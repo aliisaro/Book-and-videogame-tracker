@@ -5,11 +5,7 @@
   margin: 0 auto;
   min-width: var(--app-min-width);
   max-width: var(--app-max-width);
-    background: radial-gradient(
-    circle,
-    color-mix(in srgb, #fec6f8 ),
-    color-mix(in srgb, #a2a2ea )
-  );
+  background: radial-gradient(circle, #fec6f8, #a2a2ea);
 }
 
 main {
