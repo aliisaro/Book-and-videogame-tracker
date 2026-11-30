@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useLibraryStore, type LibraryItemUpdate } from "../../store/LibraryStore";
 import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../store/LibraryStore";
 import { showToast } from "../UI/Toast/showToast";
-import { confirmDialog } from "../UI/ConfirmDialog/ConfirmDialog";
+import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
 
 const MAX_CURRENT_ITEMS = 3;
 

@@ -18,7 +18,8 @@ export function ActiveLibraryItem({ mediaType }: { mediaType: MediaType }) {
   const index = Math.min(activeItemIndex, Math.max(activeItems.length - 1, 0)); // an item may have been removed since the index was set
   const activeItem = activeItems[index];
 
-  const [isEditing, setIsEditing] = useState(false);
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
+  const editingItem = libraryItems.find((item) => item.id === editingItemId);
 
   const bookProgress = activeItem && activeItem.totalPages > 0
       ? Math.min(100, Math.round((activeItem.pagesRead / activeItem.totalPages) * 100))
@@ -41,7 +42,7 @@ export function ActiveLibraryItem({ mediaType }: { mediaType: MediaType }) {
                   title={activeItem.title} 
                   coverUrl={activeItem.coverUrl} 
                   hideTooltip 
-                  onClick={() => setIsEditing(true)}
+                  onClick={() => setEditingItemId(activeItem.id)}
                 />
 
                 <div className={styles.itemData}>
@@ -91,9 +92,9 @@ export function ActiveLibraryItem({ mediaType }: { mediaType: MediaType }) {
         </div>
       </Panel>
 
-      {isEditing && activeItem && (
-        <Modal title={`${activeItem.title}`} onClose={() => setIsEditing(false)}>
-          <EditLibraryItemForm item={activeItem} />
+      {editingItem && (
+        <Modal title={editingItem.title} onClose={() => setEditingItemId(null)}>
+          <EditLibraryItemForm key={editingItem.id} item={editingItem} />
         </Modal>
       )}
     </>
