@@ -1,11 +1,12 @@
 .coverAndInfo {
+  --cover-height: 180px;
   display: flex;
   gap: 20px;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .coverAndInfo img {
-  max-height: 200px;
+  height: var(--cover-height);
   aspect-ratio: 2 / 3;
   flex-shrink: 0;
   border-radius: 6px;
@@ -17,19 +18,24 @@
   padding: 0;
   margin: 0;
   list-style-type: none;
-  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  height: var(--cover-height);
+  min-width: 0;
 }
 
-.coverAndInfo ul li:first-child { 
+.coverAndInfo ul li:first-child,
+.coverAndInfo ul li:nth-child(2) {
   font-weight: 700;
+  font-size: 14px;
 }
 
 .coverAndInfo ul li:last-child {
   font-size: 12px;
-  max-height: 180px;
   overflow-y: auto;
   white-space: pre-line;
   overflow-wrap: anywhere;
+  min-height: 0; /* lets the description shrink to the space left and scroll */
 }
 
 .formContainer {
@@ -88,6 +94,21 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+.dateHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.clearDate {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--contrast);
+  font-size: 12px;
+  text-decoration: underline;
 }
 
 .buttons {

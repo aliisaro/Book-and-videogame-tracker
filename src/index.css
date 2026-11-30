@@ -96,11 +96,24 @@ input[type=number] {
   cursor: pointer;
 }
 
-select:focus, 
-input[type=date], 
+select:focus,
+input[type=date],
 input[type=number] {
   border: 1px solid grey;
   outline: none;
+}
+
+/* remove native style */
+input[type=date] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+}
+
+input[type=date]::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
 }
 
 :root {

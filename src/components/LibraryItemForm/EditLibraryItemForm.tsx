@@ -9,6 +9,33 @@ import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
 
 const MAX_CURRENT_ITEMS = 3;
 
+type DateFieldProps = {
+  label: string;
+  value: string | null;
+  onChange: (value: string | null) => void;
+};
+
+// iOS has no reliable way to empty a date input, so it gets its own clear button
+function DateField({ label, value, onChange }: DateFieldProps) {
+  return (
+    <div>
+      <div className={styles.dateHeader}>
+        <label className={styles.fieldLabel}>{label}</label>
+        {value &&
+          <button type="button" className={styles.clearDate} aria-label={`Clear ${label.toLowerCase()}`} onClick={() => onChange(null)}>
+            Clear
+          </button>
+        }
+      </div>
+      <input
+        type="date"
+        value={value ?? ""}
+        onChange={(e) => onChange(e.target.value || null)}
+      />
+    </div>
+  );
+}
+
 export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
   const genres = item.mediaType === "Book" ? bookGenres : gameGenres;
   const deleteLibraryItem = useLibraryStore((state) => state.deleteLibraryItem);
@@ -63,7 +90,7 @@ export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
         <img src={item.coverUrl}></img>
         <ul>
           <li>{item.creator}</li>
-          <li>{item.year}</li>
+          <li>({item.year})</li>
           <li>{item.description}</li>
         </ul>
       </div>
@@ -173,32 +200,9 @@ export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
                 />
             </div>
           }
-            <div>
-              <label className={styles.fieldLabel}> Start date</label>
-              <input 
-                type="date"
-                value={form.startDate ?? ""} 
-                onChange={(e) => change({ startDate: e.target.value || null })} 
-              />
-            </div>
-            
-            <div>
-              <label className={styles.fieldLabel}> Finish date</label>
-              <input 
-                type="date" 
-                value={form.finishDate ?? ""} 
-                onChange={(e) => change({ finishDate: e.target.value || null })} 
-              />
-            </div>
-
-            <div>
-              <label className={styles.fieldLabel}> Goal date</label>
-              <input 
-                type="date" 
-                value={form.goalDate ?? ""} 
-                onChange={(e) => change({ goalDate: e.target.value || null })} 
-              />
-            </div>
+            <DateField label="Start date" value={form.startDate} onChange={(startDate) => change({ startDate })} />
+            <DateField label="Finish date" value={form.finishDate} onChange={(finishDate) => change({ finishDate })} />
+            <DateField label="Goal date" value={form.goalDate} onChange={(goalDate) => change({ goalDate })} />
         </div>
 
         <div className={styles.buttons}>
