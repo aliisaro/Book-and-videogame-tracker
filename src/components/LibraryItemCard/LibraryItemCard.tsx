@@ -1,5 +1,5 @@
 import styles from "./LibraryItemCard.module.css";
-import Placeholder from "../../assets/icons/book.png";
+import Placeholder from "../../assets/icons/Book.png";
 import type { ProgressStatus } from "../../store/LibraryStore";
 
 const STATUS = {
