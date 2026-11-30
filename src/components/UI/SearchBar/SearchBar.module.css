@@ -10,7 +10,6 @@
   border: none;
   outline: none;
   background-color: white;
-  font-size: 14px;
 }
 
 .searchBar button {
@@ -25,5 +24,4 @@
   border-left: solid 1px grey;
   background: none;
   color: grey;
-  font-size: 12px;
 }
