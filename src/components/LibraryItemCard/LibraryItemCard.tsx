@@ -10,17 +10,15 @@ const STATUS = {
 };
 
 type LibraryItemCardProps = {
-  title: string;
   coverUrl: string;
-  hideTooltip?: boolean;
   status?: ProgressStatus;
   onClick?: () => void;
   onAdd?: () => void;
 }
 
-export function LibraryItemCard({ title, coverUrl, hideTooltip, status, onClick, onAdd }: LibraryItemCardProps) {
+export function LibraryItemCard({ coverUrl, status, onClick, onAdd }: LibraryItemCardProps) {
   return (
-    <div data-tooltip={hideTooltip ? undefined : title} className={styles.item} onClick={onClick}>
+    <div className={styles.item} onClick={onClick}>
       {status && 
         <span className={styles.status}>
           <span id={status} className={styles.dot}></span>

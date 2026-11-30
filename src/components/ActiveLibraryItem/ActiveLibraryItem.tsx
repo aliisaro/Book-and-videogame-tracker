@@ -39,9 +39,7 @@ export function ActiveLibraryItem({ mediaType }: { mediaType: MediaType }) {
               <div className={styles.activeItem}>
                 <LibraryItemCard 
                   key={activeItem.externalId} 
-                  title={activeItem.title} 
                   coverUrl={activeItem.coverUrl} 
-                  hideTooltip 
                   onClick={() => setEditingItemId(activeItem.id)}
                 />
 

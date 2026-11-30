@@ -70,6 +70,12 @@ textarea {
   font: inherit;
 }
 
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
 button:hover {
   cursor:pointer;
 }
@@ -83,9 +89,7 @@ input[type=number] {
   border: 1px solid #aaa;
   outline: none;
   background-color: #fff;
-  font-size: 12px;
 }
-
 
 select, 
 input[type=date], 

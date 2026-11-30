@@ -212,7 +212,6 @@ export function Library() {
                 return (
                   <LibraryItemCard
                     key={item.externalId}
-                    title={item.title}
                     coverUrl={item.coverUrl}
                     status={libraryItem?.status}
                     onClick={libraryItem ? () => setEditingItemId(libraryItem.id) : undefined}
