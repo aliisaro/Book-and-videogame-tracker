@@ -1,6 +1,6 @@
 import styles from "./Navigation.module.css";
 import { NavLink } from "react-router-dom";
-import { Panel } from "../UI/Panel/Panel";
+import { Panel } from "../Panel/Panel";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBook, faHome } from "@fortawesome/free-solid-svg-icons";
 

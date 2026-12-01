@@ -1,6 +1,6 @@
 import styles from "./Layout.module.css";
 import { Outlet } from "react-router-dom";
-import { Navigation } from "../Navigation/Navigation";
+import { Navigation } from "../UI/Navigation/Navigation";
 import { Toast } from "../UI/Toast/Toast";
 import { ConfirmDialog } from "../UI/ConfirmDialog/ConfirmDialog";
 import { Tooltip } from "../UI/Tooltip/Tooltip";

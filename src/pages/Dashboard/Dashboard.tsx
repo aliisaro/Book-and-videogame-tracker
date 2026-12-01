@@ -1,7 +1,7 @@
 import styles from "./Dashboard.module.css"
 import { useState } from "react";
-import { ActiveLibraryItem } from "../../components/ActiveLibraryItem/ActiveLibraryItem";
-import { WeeklyCalendar } from "../../components/WeeklyCalendar/WeeklyCalendar";
+import { CurrentItems } from "../../components/CurrentItems/CurrentItems";
+import { StreakCalendar } from "../../components/StreakCalendar/StreakCalendar";
 import { getToday } from "../../utils/utils";
 
 export function Dashboard() {
@@ -12,11 +12,11 @@ export function Dashboard() {
     <div className={styles.dashboardContainer}>
       <h1>Dashboard</h1>
 
-      <WeeklyCalendar selectedDay={selectedDay} onSelectDay={setSelectedDay} />
+      <StreakCalendar selectedDay={selectedDay} onSelectDay={setSelectedDay} />
 
-      <ActiveLibraryItem mediaType="Book"/>
+      <CurrentItems mediaType="Book"/>
 
-      <ActiveLibraryItem mediaType="Videogame"/>
+      <CurrentItems mediaType="Videogame"/>
     </div>
   );
 }

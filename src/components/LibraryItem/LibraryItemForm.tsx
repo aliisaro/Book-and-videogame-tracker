@@ -1,4 +1,4 @@
-import styles from "./EditLibraryItemForm.module.css";
+import styles from "./LibraryItem.module.css";
 import { Button } from "../UI/Button/Button";
 import { ProgressBar } from "../UI/ProgressBar/ProgressBar";
 import { useState } from "react";
@@ -36,7 +36,7 @@ function DateField({ label, value, onChange }: DateFieldProps) {
   );
 }
 
-export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
+export function LibraryItemForm({ item } : { item: LibraryItem }) {
   const genres = item.mediaType === "Book" ? bookGenres : gameGenres;
   const deleteLibraryItem = useLibraryStore((state) => state.deleteLibraryItem);
   const updateLibraryItem = useLibraryStore((state) => state.updateLibraryItem);
@@ -48,7 +48,6 @@ export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
     ? Math.min(100, Math.round((form.pagesRead / form.totalPages) * 100))
     : 0;
     
-
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const currentCount = libraryItems.filter((other) => other.mediaType === item.mediaType && other.isCurrent && other.id !== item.id).length;
   const limitReached = !item.isCurrent && currentCount >= MAX_CURRENT_ITEMS;
@@ -205,7 +204,7 @@ export function EditLibraryItemForm({ item } : { item: LibraryItem }) {
             <DateField label="Goal date" value={form.goalDate} onChange={(goalDate) => change({ goalDate })} />
         </div>
 
-        <div className={styles.buttons}>
+        <div className={styles.formButtons}>
           <Button variant="ghost" type="button" onClick={() => handleDelete(item.id)}>Delete</Button>
 
           <Button type="submit">Save</Button>

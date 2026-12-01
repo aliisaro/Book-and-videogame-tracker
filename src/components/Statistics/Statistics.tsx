@@ -1,8 +1,9 @@
 import styles from "../LibraryStatistics/LibraryStatistics.module.css"
-import { Screen } from "../UI/Screen/Screen";
 import { useLibraryStore } from "../../store/LibraryStore";
-
-export function LibraryStatistics() {
+import { Panel
+  
+ } from "../UI/Panel/Panel";
+export function Statistics() {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
 
   const lastBookFinished = libraryItems.filter((item) => item.mediaType === "Book" && item.status === "Finished" && item.finishDate).sort((a, b) => b.finishDate!.localeCompare(a.finishDate!))[0];
@@ -15,7 +16,7 @@ export function LibraryStatistics() {
   const gamesCompletionRate = totalGamesCount ? Math.round(finishedGamesCount / totalGamesCount * 100) : 0;
 
   return (
-    <Screen>
+    <Panel>
       <div className={styles.statistics}>
         <span>Last finished book: {lastBookFinished ? `${lastBookFinished.title}, (${lastBookFinished.finishDate})` : "no data"}</span>
         <span>Last finished game: {lastGameFinished ? `${lastGameFinished.title}, ${lastGameFinished.finishDate}` : "no data"}</span>
@@ -24,6 +25,6 @@ export function LibraryStatistics() {
         <span>Book completion rate: {bookCompletionRate}%</span>
         <span>Game completion rate: {gamesCompletionRate}%</span>
       </div>
-    </Screen>
+    </Panel>
   );
 }

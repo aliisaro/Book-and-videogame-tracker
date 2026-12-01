@@ -5,9 +5,10 @@ import { Panel } from "../../components/UI/Panel/Panel";
 import { useState } from "react";
 import { useLibraryStore, type NewLibraryItem } from "../../store/LibraryStore";
 import { bookGenres, gameGenres, type MediaType } from "../../store/LibraryStore";
-import { LibraryItemCard } from "../../components/LibraryItemCard/LibraryItemCard";
+import { LibraryItemCard } from "../../components/LibraryItem/LibraryItemCard";
 import { Pagination } from "../../components/UI/Pagination/Pagination";
-import { EditLibraryItemForm } from "../../components/LibraryItemForm/EditLibraryItemForm";
+import { LibraryItemForm } from "../../components/LibraryItem/LibraryItemForm";
+import { LibraryItemPreview } from "../../components/LibraryItem/LibraryItemPreview";
 import { showToast } from "../../components/UI/Toast/showToast";
 import { searchGames, fetchGameDeveloper } from "../../services/gameBrain";
 
@@ -75,8 +76,6 @@ export function Library() {
   const [searchResults, setSearchResults] = useState<{ mediaType: MediaType; items: SearchResult[] } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [editingItemId, setEditingItemId] = useState<string | null>(null);
-  const editingItem = libraryItems.find((item) => item.id === editingItemId);
 
   // ---------- derived data ----------
   const mediaType: MediaType = section === "Books" ? "Book" : "Videogame";
@@ -87,6 +86,9 @@ export function Library() {
     (currentStatus === "All" || item.status === currentStatus) &&
     (genre === "All" || item.genre === genre),
   );
+
+  const [selectedItem, setSelectedItem] = useState<NewLibraryItem | null>(null);
+  const selectedLibraryItem = selectedItem && itemsByExternalId.get(selectedItem.externalId);
 
   // results show while there's text in the search box and they're for this tab; clearing the box shows the library again
   const showSearchResults = searchTerm.trim() !== "" && searchResults?.mediaType === mediaType;
@@ -165,41 +167,46 @@ export function Library() {
         </div>
 
         <SearchBar
-          placeholder="Type the title of the item..."
+          placeholder="Type the title or creator..."
           searchTerm={searchTerm}
           onChange={(value) => changeFilter(() => setSearchTerm(value))}
           onSubmit={handleSearch}
         />
 
         <Panel className={styles.libraryPanel}>
-          <div className={styles.filters}>
-            <div className={styles.libraryStatusLabels}>
-              {Object.entries(STATUS).map(([value, label]) => (
-                <label key={value} className={styles.statusRadio}>
-                  <input
-                    type="radio"
-                    name="status"
-                    value={value}
-                    checked={currentStatus === value}
-                    onClick={() => changeFilter(() => setCurrentStatus(value))}
-                  />
-                  <span className={styles.statusName}>{label}</span>
-                </label>
-              ))}
-            </div>
+          {showSearchResults ?  (
+            <h3>Search results</h3> 
+          ) : (
+              <div className={styles.filters}>
+                <div className={styles.libraryStatusLabels}>
+                  {Object.entries(STATUS).map(([value, label]) => (
+                    <label key={value} className={styles.statusRadio}>
+                      <input
+                        type="radio"
+                        name="status"
+                        value={value}
+                        checked={currentStatus === value}
+                        onClick={() => changeFilter(() => setCurrentStatus(value))}
+                      />
+                      <span className={styles.statusName}>{label}</span>
+                    </label>
+                  ))}
+                </div>
 
-            <select
-              value={genre}
-              onChange={(e) => changeFilter(() => setGenre(e.target.value))}
-            >
-              <option value="All">All genres</option>
-              {genres.map((genreOption) => (
-                <option key={genreOption} value={genreOption}>
-                  {genreOption}
-                </option>
-              ))}
-            </select>
-          </div>
+                <select
+                  value={genre}
+                  onChange={(e) => changeFilter(() => setGenre(e.target.value))}
+                >
+                  <option value="All">All genres</option>
+                  {genres.map((genreOption) => (
+                    <option key={genreOption} value={genreOption}>
+                      {genreOption}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )
+          }
 
           <div className={styles.libraryItems}>
             {isLoading ? (
@@ -214,7 +221,7 @@ export function Library() {
                     key={item.externalId}
                     coverUrl={item.coverUrl}
                     status={libraryItem?.status}
-                    onClick={libraryItem ? () => setEditingItemId(libraryItem.id) : undefined}
+                    onClick={() => setSelectedItem(item)}
                     onAdd={ libraryItem ? undefined : () => handleAddToLibrary(item)}
                   />
                 );
@@ -229,9 +236,11 @@ export function Library() {
           />
         </Panel>
 
-        {editingItem && (
-          <Modal title={`${editingItem.title}`} onClose={() => setEditingItemId(null)}>
-            <EditLibraryItemForm item={editingItem} />
+        {selectedItem && (
+          <Modal title={selectedItem.title} onClose={() => setSelectedItem(null)}>
+            {selectedLibraryItem
+              ? <LibraryItemForm item={selectedLibraryItem} />
+              : <LibraryItemPreview item={selectedItem} onAdd={() => handleAddToLibrary(selectedItem)} />}
           </Modal>
         )}
       </div>

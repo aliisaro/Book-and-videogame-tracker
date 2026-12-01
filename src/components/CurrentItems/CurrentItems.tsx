@@ -1,16 +1,16 @@
-import styles from "./ActiveLibraryItem.module.css";
+import styles from "./CurrentItems.module.css";
 import { useState } from "react";
 import { useLibraryStore, type MediaType } from "../../store/LibraryStore";
-import { EditLibraryItemForm } from "../LibraryItemForm/EditLibraryItemForm";
+import { LibraryItemForm } from "../LibraryItem/LibraryItemForm";
 import { Modal } from "../UI/Modal/Modal";
 import { ProgressWheel } from "../UI/ProgressWheel/ProgressWheel";
-import { LibraryItemCard } from "../LibraryItemCard/LibraryItemCard";
+import { LibraryItemCard } from "../LibraryItem/LibraryItemCard";
 import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Panel } from "../UI/Panel/Panel";
 import { Button } from "../UI/Button/Button";
 
-export function ActiveLibraryItem({ mediaType }: { mediaType: MediaType }) {
+export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const activeItems = libraryItems.filter((item) => item.mediaType === mediaType && item.isCurrent);
   
@@ -92,7 +92,7 @@ export function ActiveLibraryItem({ mediaType }: { mediaType: MediaType }) {
 
       {editingItem && (
         <Modal title={editingItem.title} onClose={() => setEditingItemId(null)}>
-          <EditLibraryItemForm key={editingItem.id} item={editingItem} />
+          <LibraryItemForm key={editingItem.id} item={editingItem} />
         </Modal>
       )}
     </>

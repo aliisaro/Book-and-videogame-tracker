@@ -1,4 +1,4 @@
-import styles from "./WeeklyCalendar.module.css";
+import styles from "./StreakCalendar.module.css";
 import { Button } from "../UI/Button/Button";
 import { Panel } from "../UI/Panel/Panel";
 import { getWeekNumber, getCurrentWeekDays, getToday, getStreak, formatDate } from "../../utils/utils";
@@ -10,12 +10,12 @@ import { getBestStreak } from "../../utils/utils";
 
 const DAYS_OF_THE_WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-type WeeklyCalendarProps = {
+type StreakCalendarProps = {
   selectedDay: string;
   onSelectDay: (day: string) => void;
 }
 
-export function WeeklyCalendar({ selectedDay, onSelectDay }: WeeklyCalendarProps) {
+export function StreakCalendar({ selectedDay, onSelectDay }: StreakCalendarProps) {
   const [weeksAgo, setWeeksAgo] = useState(0); // 0 = this week, 1 = last week, ...
   const currentWeekDays = getCurrentWeekDays(weeksAgo);
   const monthYear = currentWeekDays[3].toLocaleDateString("en-US", {
