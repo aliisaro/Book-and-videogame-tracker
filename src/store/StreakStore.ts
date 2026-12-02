@@ -39,7 +39,8 @@ export const useStreakStore = create<StreakStore>()(
             freezeReward -= 1;
           } 
 
-          const newFreezes = Math.max(0, (get().freezesBalance + freezeReward));
+          // Can go negative (a "debt") to prevent freeze farming
+          const newFreezes = get().freezesBalance + freezeReward;
  
           return { daysRead: newDaysRead, freezesBalance: newFreezes };
         });
@@ -52,7 +53,7 @@ export const useStreakStore = create<StreakStore>()(
           const daysRead = get().daysRead;
           const freezesBalance = get().freezesBalance;
 
-          if (freezesBalance == 0) {
+          if (freezesBalance <= 0) {
             return {};
           }
 

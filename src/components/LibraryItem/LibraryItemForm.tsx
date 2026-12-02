@@ -6,6 +6,7 @@ import { useLibraryStore, type LibraryItemUpdate } from "../../store/LibraryStor
 import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../store/LibraryStore";
 import { showToast } from "../UI/Toast/showToast";
 import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
+import { getBookProgress } from "../../utils/utils";
 
 const MAX_CURRENT_ITEMS = 3;
 
@@ -44,9 +45,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
   const [changes, setChanges] = useState<LibraryItemUpdate>({});
   const form = { ...item, ...changes };
 
-  const bookCompletionPercentage = form.totalPages > 0
-    ? Math.min(100, Math.round((form.pagesRead / form.totalPages) * 100))
-    : 0;
+  const bookCompletionPercentage = getBookProgress(form.pagesRead, form.totalPages);
     
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const currentCount = libraryItems.filter((other) => other.mediaType === item.mediaType && other.isCurrent && other.id !== item.id).length;
@@ -64,7 +63,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
 
     let status = form.status;
     if (form.finishDate) status = "Finished";
-    else if (form.isCurrent && status === "NotStarted") status = "Started";
+    else if (form.isCurrent && status === "Not started") status = "Started";
  
     updateLibraryItem(item.id, { ...changes, status });
     showToast({ title: "Item updated", type: "success" });
@@ -72,15 +71,9 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
   };
 
   const handleDelete = async (id: string) => {
-    try {
-      const ok = await confirmDialog({title: "Delete item", message: "Are you sure you want to delete this from your library?", confirmLabel: "Delete"});
-      if (!ok) return;
-      await deleteLibraryItem(id);
-      showToast({ title: "Item deleted from library!", type: "success" });
-    } catch (error) {
-      console.error(error);
-      showToast({ title: "Failed deleting item from library...",type: "error"});
-    }
+    const ok = await confirmDialog({title: "Delete item", message: "Are you sure you want to delete this from your library?", confirmLabel: "Delete"});
+    if (!ok) return;
+    deleteLibraryItem(id);
   };
 
   return (
@@ -89,13 +82,12 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
         <img src={item.coverUrl}></img>
         <ul>
           <li>{item.creator}</li>
-          <li>({item.year})</li>
+          <li>{item.year ?? "Publish year unavailable"}</li>
           <li>{item.description}</li>
         </ul>
       </div>
 
       <form className={styles.formContainer} onSubmit={handleSubmit}>
-        
         <div className={styles.radioWrapper}>
           <label className={styles.fieldLabel}>Current</label>
 
@@ -121,6 +113,34 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
             <span>No</span>
           </label>
         </div>
+
+        {item.mediaType === "Videogame" && 
+          <div className={styles.radioWrapper}>
+            <label className={styles.fieldLabel}>Can be finished</label>
+
+            <label className={styles.radio} >
+              <input 
+                id="finishable-yes" 
+                type="radio" 
+                name="finishable"
+                checked={form.canBeFinished}
+                onChange={() => change({ canBeFinished: true })}
+              />
+              <span>Yes</span>
+            </label>
+
+            <label className={styles.radio}>
+              <input 
+                id="finishable-no" 
+                type="radio" 
+                name="finishable" 
+                checked={!form.canBeFinished}
+                onChange={() => change({ canBeFinished: false })}
+              />
+              <span>No</span>
+            </label>
+          </div>
+        }
 
         {item.mediaType === "Book" && 
           <div className={styles.progressWrapper}>
@@ -155,7 +175,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
         }
 
         
-        {item.mediaType === "Videogame" && 
+        {(item.mediaType === "Videogame" && item.canBeFinished) && 
           <div className={styles.progressWrapper}>
             <label className={styles.fieldLabel}>Progress</label>
             <ProgressBar value={form.completionPercentage}/>
@@ -179,15 +199,16 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
           <div>
             <label className={styles.fieldLabel}>Status</label>
             <select value={form.status} onChange={(e) => change({ status: e.target.value as ProgressStatus })}>
-              <option value="NotStarted">Not started</option>
+              <option value="Not started">Not started</option>
               <option value="Started">Started</option>
-              <option value="Finished">Finished</option>
+              {item.canBeFinished && <option value="Finished">Finished</option>}
+              {!item.canBeFinished && <option value="Played enough">Played enough</option>}
             </select>
           </div>
         </div>
 
         <div className={styles.wrapper}>
-          {item.mediaType === "Videogame" && 
+          {(item.mediaType === "Videogame" && item.canBeFinished) && 
             <div>
               <label className={styles.fieldLabel}>Completion %</label>
                 <input 

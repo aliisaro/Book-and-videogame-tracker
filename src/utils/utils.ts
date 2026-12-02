@@ -96,3 +96,20 @@ export function getBestStreak(daysRead: string[], frozenDays: string[]): number 
 
   return best;
 }
+
+export function getBookProgress(pagesRead: number, totalPages: number): number {
+  // can't divide by 0
+  if (totalPages == 0 ) {
+    return 0;
+  }
+
+  // can't use negative numbers
+  if (totalPages < 0 || pagesRead < 0) {
+    return 0;
+  }
+
+  // result can't be more than 100, needs to be a whole number
+  const progress = Math.min(100, Math.round((pagesRead / totalPages) * 100));
+
+  return progress;
+}

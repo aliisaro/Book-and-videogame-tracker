@@ -35,7 +35,7 @@
   display: flex;
   justify-content: space-between;
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--contrast);
 }
 
@@ -57,7 +57,7 @@
   width: min-content;
 }
 
-.value {
+.card > span:nth-child(2) {
   display: flex;
   justify-content: flex-end;
   align-items: baseline;
@@ -134,7 +134,7 @@
 .date, .selectedDate {
   width: 100%;
   padding: 4px;
-  border-radius: 8px;
+  border-radius: 6px;
   text-align: center;
   color: grey;
   background-color: var(--base);

@@ -9,6 +9,9 @@ import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Panel } from "../UI/Panel/Panel";
 import { Button } from "../UI/Button/Button";
+import { getBookProgress } from "../../utils/utils";
+
+const MAX_CURRENT_ITEMS = 3;
 
 export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
@@ -21,9 +24,7 @@ export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const editingItem = libraryItems.find((item) => item.id === editingItemId);
 
-  const bookProgress = activeItem && activeItem.totalPages > 0
-      ? Math.min(100, Math.round((activeItem.pagesRead / activeItem.totalPages) * 100))
-      : 0;  
+  const bookProgress = activeItem && getBookProgress(activeItem.pagesRead, activeItem.totalPages);  
 
   return (
     <>
@@ -31,7 +32,7 @@ export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
           <div className={styles.activeItemContainer}>
             <h3>
               <span>{mediaType === "Book" ? "Currently reading" : "Currently playing"}</span>
-              <span className={styles.pagesCount}>{activeItems.length > 0 ? index + 1 : 0}  / 3</span>
+              <span className={styles.pagesCount}>{activeItems.length > 0 ? index + 1 : 0}  / {MAX_CURRENT_ITEMS}</span>
             </h3>
           
           {activeItem ? (

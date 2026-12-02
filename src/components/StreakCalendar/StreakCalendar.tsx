@@ -49,26 +49,26 @@ export function StreakCalendar({ selectedDay, onSelectDay }: StreakCalendarProps
         <div className={styles.middleRow}>
           <div className={styles.card}>
             <span>Reading streak</span>
-            <div className={styles.value}>
+            <span>
               <span className={styles.number}>{getStreak(daysRead, frozenDays)}</span>
               <span className={styles.unit}>days</span>
-            </div>
+            </span>
           </div>
 
           <div className={styles.card}>
             <span>Best streak</span>
-            <div className={styles.value}>
+            <span>
               <span className={styles.number}>{getBestStreak(daysRead, frozenDays)}</span>
               <span className={styles.unit}>days</span>
-            </div>
+            </span>
           </div>
 
           <div className={styles.card}>
             <span>Freeze balance</span>
-            <div className={styles.value}>
+            <span>
               <span className={styles.number}>{freezesBalance}</span>
               <span className={styles.unit}>days</span>
-            </div>
+            </span>
           </div>
         </div>
 

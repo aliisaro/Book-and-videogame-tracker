@@ -17,7 +17,7 @@ export const gameGenres = [
   "Roguelike", "Metroidvania", "Visual novel", "Sandbox", "Life simulation",
 ];
 
-export const ProgressStatuses = ["NotStarted", "Started", "Finished"] as const;
+export const ProgressStatuses = ["Not started", "Started", "Finished", "Played enough"] as const;
 export type ProgressStatus = (typeof ProgressStatuses)[number];
 
 export type LibraryItem = {
@@ -34,6 +34,7 @@ export type LibraryItem = {
   completionPercentage: number;
   genre: string | null;
   status: ProgressStatus;
+  canBeFinished: boolean;
   isCurrent: boolean;
   startDate: string | null;
   finishDate: string | null;
@@ -42,7 +43,7 @@ export type LibraryItem = {
 
 export type NewLibraryItem = Pick<LibraryItem, "externalId" | "coverUrl" | "title" | "creator" | "description" | "year" | "mediaType">;
 
-export type LibraryItemUpdate = Partial<Pick<LibraryItem, "pagesRead" | "totalPages" | "completionPercentage" | "genre" | "status" | "isCurrent" | "startDate" | "finishDate" | "goalDate">>;
+export type LibraryItemUpdate = Partial<Pick<LibraryItem, "pagesRead" | "totalPages" | "completionPercentage" | "genre" | "status" | "canBeFinished" | "isCurrent" | "startDate" | "finishDate" | "goalDate">>;
 
 interface LibraryStore {
   libraryItems: LibraryItem[];
@@ -64,7 +65,8 @@ export const useLibraryStore = create<LibraryStore>()(
           totalPages: 0,
           completionPercentage: 0,
           genre: null,
-          status: "NotStarted",
+          status: "Not started",
+          canBeFinished: true,
           isCurrent: false,
           startDate: null,
           finishDate: null,
@@ -81,7 +83,7 @@ export const useLibraryStore = create<LibraryStore>()(
         }));
       },
 
-      deleteLibraryItem:  (id) => {
+      deleteLibraryItem: (id) => {
         set((state) => ({
           libraryItems: state.libraryItems.filter((item) => item.id !== id),
         }));

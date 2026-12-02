@@ -1,3 +1,8 @@
+.libraryContainer {
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 10px;
+}
 
 .libraryHeader {
   display: flex;
@@ -7,7 +12,6 @@
 
 .libraryHeader h1 {
   color: white;
-  padding: 4px 10px;
 }
 
 .librarySections {
@@ -51,7 +55,7 @@
 
 .libraryPanel {
   height: 100%;
-    flex: 1 0 auto
+  flex: 1 0 auto
 }
 
 .libraryItems {
@@ -109,7 +113,7 @@ input[value="All"] + .statusName {
   background-color: var(--blue);
 }
 
-input[value="NotStarted"] + .statusName { 
+input[value="Not started"] + .statusName { 
   background-color: var(--red); 
 }
 
@@ -119,4 +123,8 @@ input[value="Started"] + .statusName {
 
 input[value="Finished"] + .statusName { 
   background-color: var(--green); 
+}
+
+input[value="Played enough"] + .statusName { 
+  background-color: var(--purple); 
 }

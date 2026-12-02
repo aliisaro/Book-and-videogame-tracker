@@ -1,0 +1,37 @@
+.statisticsContainer {
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 10px;
+}
+
+.statisticsContainer h1 {
+  color: white;
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.statCard {
+  display: grid;
+  background: var(--accent);
+  border-radius: 6px;
+  padding: 8px;
+  gap: 4px;
+}
+
+.statCard span:first-child{
+  font-size: 12px;
+}
+
+.statCard span:last-child{
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.glowyText {
+  color: color-mix(in srgb, var(--accent) 70%, white);
+  text-shadow: 0 0 3px var(--accent), 0 0 8px var(--accent);
+}
