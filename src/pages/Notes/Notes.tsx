@@ -34,6 +34,7 @@ export function Notes () {
     if (linkedNoteId) return note.id === linkedNoteId;
 
     const source = libraryItems.find((item) => item.id === note.libraryItemId);
+    
     return (
       note.title.toLowerCase().includes(term) || source?.title.toLowerCase().includes(term)
     );
@@ -43,10 +44,21 @@ export function Notes () {
   const page = Math.min(currentPage, Math.max(totalPages, 1));
   const startIndex = (page - 1) * itemsPerPage;
 
-  const sortedNotes = [...matchingNotes].sort((a, b) =>
-    sortOrder === "Newest"
-      ? a.createdAt.localeCompare(b.createdAt)  // oldest first
-      : b.createdAt.localeCompare(a.createdAt)  // newest first
+  const sortedNotes = [...matchingNotes].sort((a, b) => {
+    if (a.pinned && !b.pinned) {
+      return -1;
+    }
+
+    if (!a.pinned && b.pinned) {
+      return 1;
+    }
+
+    if (sortOrder === "Oldest") {
+      return a.createdAt.localeCompare(b.createdAt)
+    }
+    
+    return b.createdAt.localeCompare(a.createdAt) 
+    }
   );
 
   const paginatedNotes = sortedNotes.slice(startIndex, startIndex + itemsPerPage);

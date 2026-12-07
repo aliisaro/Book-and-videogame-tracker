@@ -97,6 +97,42 @@ export function getBestStreak(daysRead: string[], frozenDays: string[]): number 
   return best;
 }
 
+export function getBestStreakDate(daysRead: string[], frozenDays: string[]): string {
+  if (daysRead.length === 0) {
+    return "No data";
+  }
+
+  const days = [...new Set([...daysRead, ...frozenDays])].sort();
+
+  let current = 0;
+  let best = 0;
+  let expected = "";
+  let currentStart = ""
+  let startDate = ""
+  let endDate = ""
+
+  for (const date of days) {
+    if (date === expected) {
+      current++
+    } else {
+      current = 1;
+      currentStart = date;
+    }
+
+    if (current > best) {
+      best = current;
+      startDate = currentStart;
+      endDate = date;
+    }
+
+    const next = new Date(`${date}T00:00`);
+    next.setDate(next.getDate() + 1);
+    expected = formatDate(next);
+  }
+
+  return (`${startDate} | ${endDate}`);
+}
+
 export function getBookProgress(pagesRead: number, totalPages: number): number {
   // can't divide by 0
   if (totalPages == 0 ) {

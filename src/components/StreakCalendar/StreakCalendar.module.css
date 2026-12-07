@@ -73,6 +73,50 @@
   font-size: 24px;
 }
 
+.bottomRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.date, .selectedDate {
+  width: 100%;
+  padding: 4px;
+  border-radius: 6px;
+  text-align: center;
+  color: grey;
+  background-color: var(--base);
+  border: solid 2px #c6c6c65f;
+}
+
+.date:hover {
+  cursor: pointer;
+  border: 2px solid var(--contrast);
+}
+
+.dayText {
+  font-size: 12px;
+}
+
+.dayNumber {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--contrast);
+}
+
+.selectedDate {
+  transform: scale(1.1);
+}
+
+.today {
+  color: white;
+  background: var(--accent);
+}
+
+.icon {
+  font-size: 10px;
+}
+
 .readAndFreeze {
   display: flex;
   justify-content: space-between;
@@ -123,48 +167,4 @@
 
 .checkmarkContainer input:disabled ~ .checkmark {
   opacity: 0.4;
-}
-
-.bottomRow {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.date, .selectedDate {
-  width: 100%;
-  padding: 4px;
-  border-radius: 6px;
-  text-align: center;
-  color: grey;
-  background-color: var(--base);
-  border: solid 2px #c6c6c65f;
-}
-
-.date:hover {
-  cursor: pointer;
-  border: 2px solid var(--contrast);
-}
-
-.dayText {
-  font-size: 12px;
-}
-
-.dayNumber {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--contrast);
-}
-
-.selectedDate {
-  border: 2px solid var(--contrast);
-}
-
-.today {
-  color: white;
-  background: var(--accent);
-}
-
-.icon {
-  font-size: 10px;
 }

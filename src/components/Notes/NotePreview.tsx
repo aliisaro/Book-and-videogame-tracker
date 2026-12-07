@@ -8,7 +8,7 @@ import { useLibraryStore } from "../../store/LibraryStore";
 import { showToast } from "../UI/Toast/showToast";
 import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrash, faEdit } from "@fortawesome/free-solid-svg-icons";
+import { faTrash, faEdit, faThumbTack } from "@fortawesome/free-solid-svg-icons";
 
 type NotePreviewProps = {
   note: Note;
@@ -18,6 +18,7 @@ type NotePreviewProps = {
 export function NotePreview({ note, onEdit } : NotePreviewProps) {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const linkSource = libraryItems.find((item) => item.id === note.libraryItemId);  
+  const updateNote = useNoteStore((state) => state.updateNote);
   const deleteNote = useNoteStore((state) => state.deleteNote);
   const editor = useNoteEditor({ content: note.content, editable: false });
 
@@ -35,6 +36,14 @@ export function NotePreview({ note, onEdit } : NotePreviewProps) {
         <div className={styles.header}>
           <span className={styles.title}>{note.title}</span>
           <span className={styles.date}>Date: {note?.createdAt}</span>
+          <Button 
+            type="button" 
+            variant="ghost" 
+            active={note.pinned}
+            onClick={() => updateNote(note.id, { pinned: !note.pinned } )}
+            >
+            <FontAwesomeIcon icon={faThumbTack}/>
+          </Button>
         </div>
     
         {linkSource && 
@@ -43,7 +52,6 @@ export function NotePreview({ note, onEdit } : NotePreviewProps) {
             <span>{linkSource.title}</span>
           </div>
         }
-    
         <NoteEditor editor={editor} />
 
         <div className={styles.buttons}>

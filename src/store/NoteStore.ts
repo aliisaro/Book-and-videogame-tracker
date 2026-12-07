@@ -11,10 +11,11 @@ export type Note = {
   media: string | null;
   createdAt: string;
   updatedAt: string | null;
+  pinned: boolean;
 };
 
 // what is sent to create a note: title, content and type are required, the rest is optional
-export type NewNote = Pick<Note, "title" | "content"> & Partial<Pick<Note,| "libraryItemId" | "media" | "createdAt">>;
+export type NewNote = Pick<Note, "title" | "content" | "createdAt"> & Partial<Pick<Note,| "libraryItemId" | "media" | "pinned">>;
 
 // what is sent to edit a note: any subset of the fields
 export type NoteUpdate = Partial<NewNote>;
@@ -35,7 +36,7 @@ export const useNoteStore = create<NoteStore>()(
           const newNote: Note = {
             libraryItemId: null,
             media: null,
-            createdAt: formatDate(new Date()),
+            pinned: false,
             ...note,
             id: crypto.randomUUID(),
             updatedAt: null,

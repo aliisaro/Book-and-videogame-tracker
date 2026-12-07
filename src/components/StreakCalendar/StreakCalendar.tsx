@@ -1,7 +1,7 @@
 import styles from "./StreakCalendar.module.css";
 import { Button } from "../UI/Button/Button";
 import { Panel } from "../UI/Panel/Panel";
-import { getWeekNumber, getCurrentWeekDays, getToday, getStreak, formatDate } from "../../utils/utils";
+import { getWeekNumber, getCurrentWeekDays, getToday, getStreak, formatDate, getBestStreakDate } from "../../utils/utils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft, faChevronRight, faXmark, faSnowflake, faFire } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
@@ -55,7 +55,7 @@ export function StreakCalendar({ selectedDay, onSelectDay }: StreakCalendarProps
             </span>
           </div>
 
-          <div className={styles.card}>
+          <div className={styles.card} data-tooltip={getBestStreakDate(daysRead, frozenDays)}>
             <span>Best streak</span>
             <span>
               <span className={styles.number}>{getBestStreak(daysRead, frozenDays)}</span>
