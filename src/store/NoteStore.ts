@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { JSONContent } from "@tiptap/core";
-import { formatDate } from "../utils/utils";
 
 export type Note = {
   id: string;
