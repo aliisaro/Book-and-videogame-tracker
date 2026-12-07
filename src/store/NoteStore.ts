@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { JSONContent } from "@tiptap/core";
+import { formatDate } from "../utils/utils";
 
 export type Note = {
   id: string;
@@ -8,7 +9,7 @@ export type Note = {
   title: string;
   content: JSONContent; // rich text editor
   media: string | null;
-  createdAt: string | null;
+  createdAt: string;
   updatedAt: string | null;
 };
 
@@ -34,7 +35,7 @@ export const useNoteStore = create<NoteStore>()(
           const newNote: Note = {
             libraryItemId: null,
             media: null,
-            createdAt: null,
+            createdAt: formatDate(new Date()),
             ...note,
             id: crypto.randomUUID(),
             updatedAt: null,

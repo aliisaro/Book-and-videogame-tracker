@@ -66,7 +66,6 @@ export function NoteForm({ note, onCancel }: NoteFormProps) {
           </input>
 
           <span className={styles.date}>Date: {note?.createdAt}</span>
-
         </div>
 
         <div className={styles.source}>

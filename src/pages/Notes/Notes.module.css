@@ -1,6 +1,6 @@
 .notesContainer {
   display: grid;
-  grid-template-rows: max-content 1fr;
+  grid-template-rows: max-content max-content 1fr;
   min-height: 100%;
   gap: 10px;
 }
@@ -10,7 +10,9 @@
 }
 
 .top {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content 1fr 1fr;
+  gap: 10px;
 }
 
 .noteList {

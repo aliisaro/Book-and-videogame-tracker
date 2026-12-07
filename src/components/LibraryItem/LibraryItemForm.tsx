@@ -3,10 +3,14 @@ import { Button } from "../UI/Button/Button";
 import { ProgressBar } from "../UI/ProgressBar/ProgressBar";
 import { useState } from "react";
 import { useLibraryStore, type LibraryItemUpdate } from "../../store/LibraryStore";
+import { useNoteStore } from "../../store/NoteStore";
 import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../store/LibraryStore";
 import { showToast } from "../UI/Toast/showToast";
 import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
 import { getBookProgress } from "../../utils/utils";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faLink } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router";
 
 const MAX_CURRENT_ITEMS = 3;
 
@@ -46,7 +50,9 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
   const form = { ...item, ...changes };
 
   const bookCompletionPercentage = getBookProgress(form.pagesRead, form.totalPages);
-    
+  
+  const notes = useNoteStore((state) => state.notes);
+  const linkedNotes = notes.filter((note) => note.libraryItemId === item.id);
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const currentCount = libraryItems.filter((other) => other.mediaType === item.mediaType && other.isCurrent && other.id !== item.id).length;
   const limitReached = !item.isCurrent && currentCount >= MAX_CURRENT_ITEMS;
@@ -88,6 +94,18 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
       </div>
 
       <form className={styles.formContainer} onSubmit={handleSubmit}>
+        <div>
+          <label className={styles.fieldLabel}>Notes</label>
+          {linkedNotes.map((note) => 
+            <Link 
+              key={note.id}
+              to={`/notes?note=${note.id}`}
+            >
+              <FontAwesomeIcon icon={faLink} />
+              {note.title}
+            </Link>
+          )}
+        </div>
         <div className={styles.radioWrapper}>
           <label className={styles.fieldLabel}>Current</label>
 

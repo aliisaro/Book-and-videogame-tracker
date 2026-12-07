@@ -78,7 +78,7 @@ export function Statistics() {
             <span>LAST BOOK FINISHED</span>
             {lastBookFinished ? (
               <>
-                <span>{lastBookFinished.finishDate ? `${lastBookFinished.finishDate}` : "Date: no date"}</span>
+                <span>{lastBookFinished.finishDate ? `${lastBookFinished.finishDate}` : "[No date]"}</span>
                 
                 <LibraryItemCard 
                   key={lastBookFinished.id} 
