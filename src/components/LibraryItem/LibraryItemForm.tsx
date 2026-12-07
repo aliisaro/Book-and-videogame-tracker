@@ -173,8 +173,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
             </div>
           </div>
         }
-
-        
+   
         {(item.mediaType === "Videogame" && item.canBeFinished) && 
           <div className={styles.progressWrapper}>
             <label className={styles.fieldLabel}>Progress</label>

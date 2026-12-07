@@ -20,7 +20,6 @@ export const useStreakStore = create<StreakStore>()(
       frozenDays: [],
 
       toggleReadDay: (selectedDay) => {
-        
         set(({ daysRead }) => {
 
           const streaksBeforeToggle = Math.floor(getStreak(daysRead, get().frozenDays) / 7)
@@ -67,7 +66,6 @@ export const useStreakStore = create<StreakStore>()(
           return { frozenDays: newFrozenDays, freezesBalance: newFreezeBalance };
         });
       },  
-
     }),
     { name: "Streak-storage", version: 1 },
   ),

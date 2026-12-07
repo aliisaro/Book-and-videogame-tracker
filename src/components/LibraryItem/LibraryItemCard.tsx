@@ -2,13 +2,6 @@ import styles from "./LibraryItemCard.module.css";
 import Placeholder from "../../assets/icons/Book.png";
 import type { ProgressStatus } from "../../store/LibraryStore";
 
-const STATUS = {
-  All: "All",
-  NotStarted: "Not started",
-  Started: "Started",
-  Finished: "Finished",
-};
-
 type LibraryItemCardProps = {
   coverUrl: string;
   status?: ProgressStatus;
@@ -22,7 +15,7 @@ export function LibraryItemCard({ coverUrl, status, onClick, onAdd }: LibraryIte
       {status && 
         <span className={styles.status}>
           <span id={status} className={styles.dot}></span>
-          {STATUS[status]}
+          {status}
         </span>
       }
 

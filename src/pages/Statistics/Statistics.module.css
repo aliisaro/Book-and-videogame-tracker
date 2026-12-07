@@ -10,28 +10,81 @@
 
 .statistics {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }
 
 .statCard {
   display: grid;
+  grid-template-rows: 1 1;
   background: var(--accent);
+  color: var(--contrast);
   border-radius: 6px;
   padding: 8px;
   gap: 4px;
 }
 
-.statCard span:first-child{
+.statCard:first-child {
+  background-color: var(--contrast);
+  color: var(--secondary);
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.statCard:nth-child(4) {
+  background-color: var(--contrast);
+  color: var(--secondary);
+  grid-column: 1;
+  grid-row: 3 / 5;
+}
+
+.statCard span {
   font-size: 12px;
 }
 
-.statCard span:last-child{
+.statCard span:last-child {
+  font-size: 16px;
   font-weight: 600;
-  font-size: 22px;
+  margin-left: auto;
 }
 
-.glowyText {
-  color: color-mix(in srgb, var(--accent) 70%, white);
-  text-shadow: 0 0 3px var(--accent), 0 0 8px var(--accent);
+.iconAndCount {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.iconAndCount span:first-child {
+  font-size: 48px;
+}
+
+.iconAndCount span:last-child {
+  font-weight: 600;
+  font-size: 36px;
+}
+
+.lastFinishedItems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  color: var(--contrast);
+}
+
+.card span:first-child {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card span:nth-child(2) {
+  font-size: 12px;
+}
+
+.card > div  {
+  width: 100%;
 }

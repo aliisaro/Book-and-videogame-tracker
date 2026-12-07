@@ -1,6 +1,7 @@
 .libraryContainer {
   display: grid;
-  grid-auto-rows: max-content;
+  grid-template-rows: max-content max-content 1fr;
+  min-height: 100%;
   gap: 10px;
 }
 
@@ -44,18 +45,6 @@
 .librarySections .sectionRadio input:checked + .sectionName {
   background-color: #ffffff;
   font-weight: 600;
-}
-
-.libraryContainer {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  gap: 10px;
-}
-
-.libraryPanel {
-  height: 100%;
-  flex: 1 0 auto
 }
 
 .libraryItems {

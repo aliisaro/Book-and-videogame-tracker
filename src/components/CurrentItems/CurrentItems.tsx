@@ -29,62 +29,62 @@ export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
   return (
     <>
       <Panel>
-          <div className={styles.activeItemContainer}>
-            <h3>
-              <span>{mediaType === "Book" ? "Currently reading" : "Currently playing"}</span>
-              <span className={styles.pagesCount}>{activeItems.length > 0 ? index + 1 : 0}  / {MAX_CURRENT_ITEMS}</span>
-            </h3>
-          
-          {activeItem ? (
-            <>
-              <div className={styles.activeItem}>
-                <LibraryItemCard 
-                  key={activeItem.externalId} 
-                  coverUrl={activeItem.coverUrl} 
-                  onClick={() => setEditingItemId(activeItem.id)}
+        <div className={styles.activeItemContainer}>
+          <h3>
+            <span>{mediaType === "Book" ? "Currently reading" : "Currently playing"}</span>
+            <span className={styles.pagesCount}>{activeItems.length > 0 ? index + 1 : 0}  / {MAX_CURRENT_ITEMS}</span>
+          </h3>
+        
+        {activeItem ? (
+          <>
+            <div className={styles.activeItem}>
+              <LibraryItemCard 
+                key={activeItem.externalId} 
+                coverUrl={activeItem.coverUrl} 
+                onClick={() => setEditingItemId(activeItem.id)}
+              />
+
+              <div className={styles.itemData}>
+                <label>{activeItem.title}</label>
+                <div className={styles.separator}></div>
+                <label>Start date:</label>
+                <span>{activeItem.startDate || "not specified"}</span>
+                <label>Goal date:</label>
+                <span>{activeItem.goalDate || "not specified"}</span>
+              </div>
+              
+              <div className={styles.progress}>
+                <ProgressWheel
+                  value={String(activeItem.mediaType === "Book" ? bookProgress : activeItem.completionPercentage)}
                 />
-
-                <div className={styles.itemData}>
-                  <label>{activeItem.title}</label>
-                  <div className={styles.separator}></div>
-                  <label>Start date:</label>
-                  <span>{activeItem.startDate || "not specified"}</span>
-                  <label>Goal date:</label>
-                  <span>{activeItem.goalDate || "not specified"}</span>
-                </div>
-                
-                <div className={styles.progress}>
-                  <ProgressWheel
-                    value={String(activeItem.mediaType === "Book" ? bookProgress : activeItem.completionPercentage)}
-                  />
-                  {activeItem.mediaType === "Book" && activeItem.totalPages > 0 && (
-                    <span>{activeItem.pagesRead} / {activeItem.totalPages}<br />pages</span>
-                  )}
-                </div>
+                {activeItem.mediaType === "Book" && activeItem.totalPages > 0 && (
+                  <span>{activeItem.pagesRead} / {activeItem.totalPages}<br />pages</span>
+                )}
               </div>
+            </div>
 
 
-              <div className={styles.indexDots}>
-                <Button 
-                  disabled={activeItems.length <= 1}
-                  onClick={() => setActiveItemIndex((index - 1 + activeItems.length) % activeItems.length)}>
-                  <FontAwesomeIcon icon={faChevronLeft}></FontAwesomeIcon>
-                </Button>
+            <div className={styles.indexDots}>
+              <Button 
+                disabled={activeItems.length <= 1}
+                onClick={() => setActiveItemIndex((index - 1 + activeItems.length) % activeItems.length)}>
+                <FontAwesomeIcon icon={faChevronLeft}></FontAwesomeIcon>
+              </Button>
 
-                {activeItems.map((item, i) => (
-                  <button 
-                    key={item.id} 
-                    className={`${styles.dot} ${i === index ? styles.active : ""}`} 
-                    onClick={() => setActiveItemIndex(i)}></button>
-                ))}
+              {activeItems.map((item, i) => (
+                <button 
+                  key={item.id} 
+                  className={`${styles.dot} ${i === index ? styles.active : ""}`} 
+                  onClick={() => setActiveItemIndex(i)}></button>
+              ))}
 
-                <Button 
-                  disabled={activeItems.length <= 1}
-                  onClick={() => setActiveItemIndex((index + 1) % activeItems.length)}>
-                  <FontAwesomeIcon icon={faChevronRight}></FontAwesomeIcon>
-                </Button>
-              </div>
-            </>
+              <Button 
+                disabled={activeItems.length <= 1}
+                onClick={() => setActiveItemIndex((index + 1) % activeItems.length)}>
+                <FontAwesomeIcon icon={faChevronRight}></FontAwesomeIcon>
+              </Button>
+            </div>
+          </>
           ) : (
             <p>No active items.</p>
           )}

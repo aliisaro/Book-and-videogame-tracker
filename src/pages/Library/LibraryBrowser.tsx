@@ -165,14 +165,14 @@ export function Library() {
         onSubmit={handleSearch}
       />
 
-      <Panel className={styles.libraryPanel}>
+      <Panel>
         {showSearchResults ?  (
           <h3>Search results</h3> 
           ) : (
             <div className={styles.filters}>
               <div className={styles.libraryStatusLabels}>
                 {statusOptions.map((status) => (
-                    <label key={status} className={styles.statusRadio}>
+                  <label key={status} className={styles.statusRadio}>
                     <input
                       type="radio"
                       name="status"

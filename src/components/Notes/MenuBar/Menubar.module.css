@@ -1,0 +1,17 @@
+.menubar {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+}
+
+.menubar button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+.active {
+  color: var(--accent);
+}
