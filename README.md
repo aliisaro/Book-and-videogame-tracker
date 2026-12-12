@@ -1,4 +1,4 @@
-# Book & Game Tracker app
+# Book & Videoame Tracker
 
 A personal library for tracking the books you read and the video games you play. It works in the browser and can be installed on your phone.
 
