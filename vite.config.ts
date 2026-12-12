@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt', // a new version waits until the Update button is tapped
       workbox: {
         runtimeCaching: [
           {
@@ -48,8 +48,8 @@ export default defineConfig(({ mode }) => {
         ],
       },
       manifest: {
-        name: 'Library app',
-        short_name: 'Library',
+        name: 'Book and videogame tracker',
+        short_name: 'Library app',
         display: 'standalone', // no browser search bar / toolbar when launched from the home screen
         orientation: 'portrait',
         start_url: '/',

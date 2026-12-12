@@ -1,14 +1,22 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout/Layout";
+import { UpdatePrompt } from "./components/UpdatePrompt/UpdatePrompt";
 import { Dashboard }from "./pages/Dashboard/Dashboard";
 import { Library } from "./pages/Library/LibraryBrowser";
 import { Statistics } from "./pages/Statistics/Statistics";
 import { Notes } from "./pages/Notes/Notes";
 import { Challenges } from "./pages/Challenges/Challenges";
+import { Toast } from "./components/UI/Toast/Toast";
+import { ConfirmDialog } from "./components/UI/ConfirmDialog/ConfirmDialog";
+import { Tooltip } from "./components/UI/Tooltip/Tooltip";
 
 function App() {
   return (
     <BrowserRouter>
+      <UpdatePrompt />
+      <Toast />
+      <ConfirmDialog />
+      <Tooltip />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element ={<Dashboard />} />
