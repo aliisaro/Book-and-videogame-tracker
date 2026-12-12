@@ -1,18 +1,18 @@
 import styles from "./Note.module.css";
 import { useState } from "react";
-import { Button } from "../UI/Button/Button";
-import { NoteCard } from "../UI/NoteCard/NoteCard";
-import { useNoteStore, type Note } from "../../store/NoteStore";
-import { formatDate } from "../../utils/utils";
-import { NoteEditor } from "./NoteEditor/NoteEditor"
-import { useNoteEditor } from "./NoteEditor/UseNoteEditor";
+import { Button } from "../../UI/Button/Button";
+import { NoteCard } from "../../UI/NoteCard/NoteCard";
+import { useNoteStore, type Note } from "../../../store/NoteStore";
+import { formatDate } from "../../../utils/utils";
+import { NoteEditor } from "./../NoteEditor/NoteEditor"
+import { useNoteEditor } from "./../NoteEditor/UseNoteEditor";
 import type { JSONContent } from "@tiptap/react";
-import { showToast } from "../UI/Toast/showToast";
-import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
-import { MenuBar } from "./MenuBar/Menubar";
+import { showToast } from "../../UI/Toast/showToast";
+import { confirmDialog } from "../../UI/ConfirmDialog/showConfirm";
+import { MenuBar } from "./../MenuBar/Menubar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faTrash, faCancel } from "@fortawesome/free-solid-svg-icons";
-import { useLibraryStore } from "../../store/LibraryStore";
+import { useLibraryStore } from "../../../store/LibraryStore";
 
 type NoteFormProps = {
   note?: Note;

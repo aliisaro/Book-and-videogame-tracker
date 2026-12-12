@@ -48,6 +48,11 @@
   font-size: var(--font-medium); 
 }
 
+.statCard:nth-child(1) span:last-child,
+.statCard:nth-child(4) span:last-child {
+  font-size: var(--font-xxlarge); 
+}
+
 .statCard span {
   font-size: var(--font-small);
   font-weight: 500;

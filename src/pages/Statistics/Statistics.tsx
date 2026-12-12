@@ -76,7 +76,6 @@ export function Statistics() {
         </div>
       </Panel>
 
-
       <div className={styles.lastFinishedItems}>
         <Panel variant="frosted">
           <h2 className={styles.heading}>Last book finished</h2>

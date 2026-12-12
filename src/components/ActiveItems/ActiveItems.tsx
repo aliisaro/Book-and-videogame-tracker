@@ -98,7 +98,7 @@ export function ActiveItems({ mediaType }: { mediaType: MediaType }) {
             </div>
           </>
           ) : (
-            <p>No active items.</p>
+            <></>
           )}
         </div>
       </Panel>
