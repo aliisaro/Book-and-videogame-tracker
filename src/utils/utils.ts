@@ -1,3 +1,6 @@
+import type { Challenge } from "../store/ChallengeStore";
+import type { LibraryItem } from "../store/LibraryStore";
+
 // turns a Date into a "YYYY-MM-DD" string
 export function formatDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -148,4 +151,26 @@ export function getBookProgress(pagesRead: number, totalPages: number): number {
   const progress = Math.min(100, Math.round((pagesRead / totalPages) * 100));
 
   return progress;
+}
+
+export function getChallengeFinishedCount(libraryItems: LibraryItem[], challenge: Challenge): number {
+  const { startDate, endDate } = challenge;
+  if (!startDate || !endDate) return 0;
+
+  const finishedItemsCount = 
+    libraryItems.filter((item) => item.status === "Finished" 
+    && (!challenge.genre || item.genre === challenge.genre)
+    && item.mediaType === challenge.mediaType 
+    && item.finishDate 
+    && item.finishDate >= startDate && item.finishDate <= endDate).length;
+
+  return finishedItemsCount;
+}
+
+export function getChallengeProgress(libraryItems: LibraryItem[], challenge: Challenge): number {
+  const count = getChallengeFinishedCount(libraryItems, challenge);
+
+  const completionPercentage = Math.min(100, Math.round((count / challenge.goal) * 100));
+
+  return completionPercentage;
 }

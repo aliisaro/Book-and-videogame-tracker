@@ -17,21 +17,28 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
 
 	return (
     <div className={styles.paginationContainer}>
-      <Button disabled={currentPage === 1}  onClick={() => handleClick(currentPage - 1)}>
+      <Button
+        size="small"
+        disabled={currentPage === 1}  
+        onClick={() => handleClick(currentPage - 1)}>
         Prev
       </Button>
 
       {Array.from({ length: totalPages }, (_, index) => (
-        <button
+        <Button
+          size="small"
           key={index + 1}
           onClick={() => handleClick(index + 1)}
           disabled={currentPage === index + 1}
         >
           {index + 1}
-        </button>
+        </Button>
       ))}
 
-      <Button disabled={currentPage === totalPages} onClick={() => handleClick(currentPage + 1)}>
+      <Button 
+        size="small"
+        disabled={currentPage === totalPages} 
+        onClick={() => handleClick(currentPage + 1)}>
         Next
       </Button>
     </div>

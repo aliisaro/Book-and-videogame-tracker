@@ -1,0 +1,59 @@
+.nav {
+  z-index: 10; /* above the cards, below modals */
+  background: var(--base-light);
+  border-top: var(--light-border);
+  padding: 0 0 env(safe-area-inset-bottom);
+}
+
+.navLinks {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: inherit;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.navLinks a:hover {
+  box-shadow: var(--glowy-shadow);
+  background: #ffffff80;
+}
+
+.navLinks a:active,
+.navLinks a.activeLink {
+  background: var(--cool-white);
+}
+
+.navText {
+  display: none;
+}
+
+/* Desktop: floating panel look */
+@media(min-width: 768px) {
+  .nav {
+    background: none;
+    border-top: none;
+    padding: 0 20px;
+  }
+
+  .navLinks {
+    background: #eee9ffdf;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: var(--light-border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    padding: 16px;
+    justify-content: flex-end;
+  }
+
+  .navText {
+    display: inline;
+  }
+}

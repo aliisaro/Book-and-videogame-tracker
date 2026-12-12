@@ -10,8 +10,6 @@
   aspect-ratio: 2 / 3;
   flex-shrink: 0;
   border-radius: 6px;
-  box-shadow: 4px 4px 1px var(--contrast);
-  border: solid 2px var(--contrast);
 }
 
 .coverAndInfo ul {
@@ -27,11 +25,11 @@
 .coverAndInfo ul li:first-child,
 .coverAndInfo ul li:nth-child(2) {
   font-weight: 700;
-  font-size: 14px;
+  font-size: var(--font-compact);
 }
 
 .coverAndInfo ul li:last-child {
-  font-size: 12px;
+  font-size: var(--font-small);
   overflow-y: auto;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -43,14 +41,14 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 10px;
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .fieldLabel {
   display: block;
   font-weight: 700;
   margin-bottom: 6px;
-  font-size: 14px;
+  font-size: var(--font-compact);
 }
 
 .formContainer input:not([type="radio"]), .formContainer select {
@@ -69,14 +67,14 @@
 
 .radio {
   background-color: var(--contrast);
-  border: 2px solid #d6d6d67b;
+  border: 2px solid var(--contrast);
   text-align: center;
   border-radius: 8px;
   padding: 4px 8px;
   color: white;
   cursor: pointer;
   transition: all 0.3s ease-out;
-  font-size: 12px;
+  font-size: var(--font-small);
 }
 
 .radioWrapper input {
@@ -84,8 +82,8 @@
 }
 
 .radio:has(input:checked) {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent1);
+  color: var(--accent1);
 }
 
 .progressWrapper {
@@ -108,8 +106,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--contrast);
-  font-size: 12px;
+  font-size: var(--font-small);
   text-decoration: underline;
 }
 

@@ -32,43 +32,43 @@ export function StreakCalendar({ selectedDay, onSelectDay }: StreakCalendarProps
   const canSpendFreeze = !daysRead.includes(today) && !frozenDays.includes(today) && freezesBalance > 0;
 
   return (
-    <Panel variant="secondary">
+    <Panel variant="frosted">
       <div className={styles.calendarContainer}>
         <div className={styles.topRow}>
           <div>
-            <h3>{monthYear}</h3>
+            <h2 className={styles.monthYear}>{monthYear}</h2>
             <span className={styles.week}>Week {getWeekNumber(currentWeekDays[0])}</span>
           </div>
 
           <div className={styles.buttons}>
-            <Button onClick={() => setWeeksAgo(weeksAgo + 1)}><FontAwesomeIcon icon={faChevronLeft} /></Button>
-            <Button onClick={() => setWeeksAgo(weeksAgo - 1)}><FontAwesomeIcon icon={faChevronRight} /></Button>
+            <Button size="small" onClick={() => setWeeksAgo(weeksAgo + 1)}><FontAwesomeIcon icon={faChevronLeft} /></Button>
+            <Button size="small" onClick={() => setWeeksAgo(weeksAgo - 1)}><FontAwesomeIcon icon={faChevronRight} /></Button>
           </div>
         </div>
 
         <div className={styles.middleRow}>
           <div className={styles.card}>
-            <span>Reading streak</span>
-            <span>
+            <span className={styles.title}>Reading streak</span>
+            <div>
               <span className={styles.number}>{getStreak(daysRead, frozenDays)}</span>
               <span className={styles.unit}>days</span>
-            </span>
+            </div>
           </div>
 
           <div className={styles.card} data-tooltip={getBestStreakDate(daysRead, frozenDays)}>
-            <span>Best streak</span>
-            <span>
+            <span className={styles.title}>Best streak</span>
+            <div>
               <span className={styles.number}>{getBestStreak(daysRead, frozenDays)}</span>
               <span className={styles.unit}>days</span>
-            </span>
+            </div>
           </div>
 
           <div className={styles.card}>
-            <span>Freeze balance</span>
-            <span>
+            <span className={styles.title}>Freeze balance</span>
+            <div>
               <span className={styles.number}>{freezesBalance}</span>
               <span className={styles.unit}>days</span>
-            </span>
+            </div>
           </div>
         </div>
 
@@ -76,26 +76,29 @@ export function StreakCalendar({ selectedDay, onSelectDay }: StreakCalendarProps
           {DAYS_OF_THE_WEEK.map((day, index) => {
             const dayKey = formatDate(currentWeekDays[index]);
             return (
-              <div
+              <button
                 key={day}
+                type="button"
+                aria-pressed={dayKey === selectedDay}
                 className={`${dayKey === selectedDay ? styles.selectedDate : styles.date} ${dayKey === today ? styles.today : ""}`}
                 onClick={() => onSelectDay(dayKey)}
               >
-                <div className={styles.dayText}>{day}</div>
-                <div className={styles.dayNumber}>{currentWeekDays[index].getDate()}</div>
-
-                {daysRead.includes(dayKey) && (
-                  <div className={styles.icon}><FontAwesomeIcon icon={faFire} /></div>
-                )}
+                <span className={styles.dayText}>{day}</span>
                 
-                {frozenDays.includes(dayKey) && (
-                  <div className={styles.icon}><FontAwesomeIcon icon={faSnowflake} /></div>
-                )}
+                <span className={styles.dayNumber}>{currentWeekDays[index].getDate()}
+                  {daysRead.includes(dayKey) && (
+                    <span className={styles.icon}><FontAwesomeIcon icon={faFire} /></span>
+                  )}
+                  
+                  {frozenDays.includes(dayKey) && (
+                    <span className={styles.icon}><FontAwesomeIcon icon={faSnowflake} /></span>
+                  )}
 
-                {!daysRead.includes(dayKey) && !frozenDays.includes(dayKey) && (
-                  <div className={styles.icon}><FontAwesomeIcon icon={faXmark} /></div>
-                )}
-              </div>
+                  {!daysRead.includes(dayKey) && !frozenDays.includes(dayKey) && (
+                    <span className={styles.icon}><FontAwesomeIcon icon={faXmark} /></span>
+                  )}
+                </span>
+              </button>
             );
           })}
         </div>
@@ -115,7 +118,7 @@ export function StreakCalendar({ selectedDay, onSelectDay }: StreakCalendarProps
 
           {selectedDay == today && 
             <Button
-              variant="ghost"
+              size="small" 
               className={styles.freezeButton}
               disabled={!canSpendFreeze}
               onClick={spendFreeze}

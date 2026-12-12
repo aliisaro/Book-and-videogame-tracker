@@ -1,6 +1,6 @@
 import styles from "./LibraryItemCard.module.css";
-import Placeholder from "../../assets/icons/Book.png";
-import type { ProgressStatus } from "../../store/LibraryStore";
+import Placeholder from "../../../assets/icons/Book.png";
+import type { ProgressStatus } from "../../../store/LibraryStore";
 
 type LibraryItemCardProps = {
   coverUrl: string;

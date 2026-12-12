@@ -1,6 +1,6 @@
 import styles from "./Dashboard.module.css"
 import { useState } from "react";
-import { CurrentItems } from "../../components/CurrentItems/CurrentItems";
+import { ActiveItems } from "../../components/ActiveItems/ActiveItems";
 import { StreakCalendar } from "../../components/StreakCalendar/StreakCalendar";
 import { getToday } from "../../utils/utils";
 
@@ -14,9 +14,10 @@ export function Dashboard() {
 
       <StreakCalendar selectedDay={selectedDay} onSelectDay={setSelectedDay} />
 
-      <CurrentItems mediaType="Book"/>
-
-      <CurrentItems mediaType="Videogame"/>
+      <div className={styles.activeItemsRow}>
+        <ActiveItems mediaType="Book"/>
+        <ActiveItems mediaType="Videogame"/>
+      </div>
     </div>
   );
 }

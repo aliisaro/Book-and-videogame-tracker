@@ -5,10 +5,10 @@ import { Panel } from "../../components/UI/Panel/Panel";
 import { useState } from "react";
 import { useLibraryStore, type NewLibraryItem } from "../../store/LibraryStore";
 import { bookGenres, gameGenres, type MediaType, MediaTypes, ProgressStatuses } from "../../store/LibraryStore";
-import { LibraryItemCard } from "../../components/LibraryItem/LibraryItemCard";
+import { LibraryItemCard } from "../../components/LibraryItem/LibraryItemCard/LibraryItemCard";
 import { Pagination } from "../../components/UI/Pagination/Pagination";
-import { LibraryItemForm } from "../../components/LibraryItem/LibraryItemForm";
-import { LibraryItemPreview } from "../../components/LibraryItem/LibraryItemPreview";
+import { LibraryItemForm } from "../../components/LibraryItem/LibraryItemForm/LibraryItemForm";
+import { LibraryItemPreview } from "../../components/LibraryItem/LibraryItemForm/LibraryItemPreview";
 import { showToast } from "../../components/UI/Toast/showToast";
 import { searchGames, fetchGameDeveloper } from "../../services/gameBrain";
 
@@ -165,9 +165,9 @@ export function Library() {
         onSubmit={handleSearch}
       />
 
-      <Panel>
+      <Panel variant="frosted">
         {showSearchResults ?  (
-          <h3>Search results</h3> 
+          <h2>Search results</h2> 
           ) : (
             <div className={styles.filters}>
               <div className={styles.libraryStatusLabels}>

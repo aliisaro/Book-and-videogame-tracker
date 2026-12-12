@@ -16,7 +16,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
     <div className={styles.backdrop} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <Panel className={styles.modal}>
         <div className={styles.header}>
-          <h3>{title}</h3>
+          <h2>{title}</h2>
           <Button variant="ghost" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
         </div>
 

@@ -10,7 +10,7 @@
   max-width: 320px;
   padding: 10px 14px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: var(--font-compact);
   box-sizing: border-box;
 }
 
@@ -27,7 +27,7 @@
   border: none;
   color: inherit;
   cursor: pointer;
-  font-size: 18px;
+  font-size: var(--font-medium);
   line-height: 1;
   padding: 0;
 }

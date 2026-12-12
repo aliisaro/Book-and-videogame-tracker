@@ -9,7 +9,7 @@
   padding: 8px;
   border: none;
   outline: none;
-  background-color: white;
+  background-color: var(--cool-white);
 }
 
 .searchBar button {

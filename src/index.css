@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=Barriecito&family=Dekko&family=Dokdo&family=Finger+Paint&family=Fragment+Mono:ital@0;1&family=Kranky&family=Love+Ya+Like+A+Sister&family=Rampart+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=Barriecito&family=Dekko&family=Dokdo&family=Finger+Paint&family=Fragment+Mono:ital@0;1&family=Kranky&family=Love+Ya+Like+A+Sister&family=Rampart+One&family=TikTok+Sans:wght@300..900&display=swap');
 
 * {
   box-sizing: border-box;
@@ -6,13 +6,16 @@
 
 :root {
   font-synthesis: none;
-  font-family: "Clarity City", sans-serif;
+  font-family: "TikTok Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
-  font-weight: 100;
+  font-weight: 400;
+  font-variation-settings: "slnt" 0, "wdth" 100;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient);
+  color: var(--contrast);
 }
 
 html,
@@ -37,6 +40,7 @@ body {
 
 button,
 a {
+  color: inherit;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -59,7 +63,8 @@ h1,
 h2,
 h3 {
   margin: 0px;
-  font-weight: 100;
+  font-weight: 500;
+  font-variation-settings: "slnt" 0, "wdth" 100;
 }
 
 /* form elements inherit their parent's font */
@@ -81,23 +86,16 @@ button:hover {
 }
 
 select, 
-input[type=date],
-input[type=number] {
-  height: 20px;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #aaa;
-  outline: none;
-  background-color: #fff;
-}
-
-select, 
 input[type=date], 
 input[type=number] {
   box-sizing: border-box;
-  height: 25px;
+  height: 26px;
   padding: 0 8px;
   cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid #aaa;
+  outline: none;
+  background-color: var(--cool-white);
 }
 
 select:focus,
@@ -121,21 +119,37 @@ input[type=date]::-webkit-date-and-time-value {
 }
 
 :root {
-  --app-min-width: 360px;
-  --app-max-width: 420px;
-
-  --base: #ebecfc;
-  --accent: #ddadf2;
-  --secondary: #E3F2DD;
-  --contrast: #3d2c2c;
+  --font-tiny: 12px;
+  --font-compact: 14px;
+  --font-small: 14px;
+  --font-base: 16px;
+  --font-medium: 18px;
+  --font-large: 24px;
+  --font-xlarge: 28px;
+  --font-xxlarge: 36px;
+  --cool-white: #f7f7fd;
+  --base-light: #eee9ff;
+  --base-dark: #242843;
+  --accent1: #ffb9ff;
+  --accent2: #c4c2ff;
+  --accent3: #cdffc2;
+  --contrast: #443f57;
+  --gradient: radial-gradient(circle, #fde4ff 0%, #cab7f6 100%);
+  --rainbow-gradient: linear-gradient(90deg, #53cbef 0%, #dcc66c 50%, #ffa3b6 75%, #53cbef 100%);
   --shadow: 2px 2px 10px #00000080;
-  --dark-border: 1px solid #04040480;
+  --semi-transparent-border: 1px solid #04040416;
+  --dark-border: 1px solid var(--contrast);
   --light-border: 1px solid #ffffff80;
   --glowy-shadow: 0 0 4px white, inset 0 0 4px white;
 
   --green: #39fe39;
   --yellow: #d8fa41;
-  --red:#ff7994;
+  --red:#ff79b5;
   --blue: #6bcbff;
   --purple: #b36bff;
+}
+@media (min-width: 768px) {
+  :root {
+    --font-small: 16px;
+  }
 }

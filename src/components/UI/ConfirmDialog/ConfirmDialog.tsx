@@ -25,7 +25,7 @@ export function ConfirmDialog() {
     <div className={styles.backdrop}>
       <Panel className={styles.dialog}>
         <div role="alertdialog" aria-label={request.title}>
-          <h3 className={styles.title}>{request.title}</h3>
+          <h2 className={styles.title}>{request.title}</h2>
           {request.message && <p>{request.message}</p>}
 
           <div className={styles.dialogButtons}>

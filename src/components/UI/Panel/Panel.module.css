@@ -4,7 +4,7 @@
   min-height: 0;
   border-radius: 8px;
   box-shadow: var(--shadow);
-  padding: 14px;
+  padding: 16px;
   border: var(--light-border);
 }
 
@@ -15,15 +15,23 @@
   flex-direction: column;
 }
 
-.glass {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
 .default {
-  background: var(--base);
+  background: var(--base-light);
 }
 
-.secondary {
-  background: var(--secondary);
+.frosted {
+  background: #eee9ffdf;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Desktop styles */ 
+@media (min-width: 768px) {
+  .panelContainer {
+    padding: 20px;
+  }
+
+  .noteList {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

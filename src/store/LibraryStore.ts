@@ -1,6 +1,5 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-/*import { useNoteStore } from "./NoteStore";*/
 
 export const MediaTypes = ["Book", "Videogame"] as const;
 export type MediaType = (typeof MediaTypes)[number];
@@ -87,8 +86,6 @@ export const useLibraryStore = create<LibraryStore>()(
         set((state) => ({
           libraryItems: state.libraryItems.filter((item) => item.id !== id),
         }));
-
-        /*useNoteStore.getState().loadNotes(); // reload notes after server clears possible librayItemIds*/
       },
     }),   
     {

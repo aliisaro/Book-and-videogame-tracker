@@ -1,8 +1,8 @@
 import styles from "./Statistics.module.css"
 import { useLibraryStore } from "../../store/LibraryStore";
 import { Panel } from "../../components/UI/Panel/Panel";
-import { LibraryItemCard } from "../../components/LibraryItem/LibraryItemCard";
-import { LibraryItemForm } from "../../components/LibraryItem/LibraryItemForm";
+import { LibraryItemCard } from "../../components/LibraryItem/LibraryItemCard/LibraryItemCard";
+import { LibraryItemForm } from "../../components/LibraryItem/LibraryItemForm/LibraryItemForm";
 import { Modal } from "../../components/UI/Modal/Modal";
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -23,18 +23,23 @@ export function Statistics() {
   const finishedBooksCount = libraryItems.filter((item) => item.mediaType === "Book" && item.status === "Finished").length;
   const finishedGamesCount = libraryItems.filter((item) => item.mediaType === "Videogame" && item.status === "Finished").length;
 
-  const lastBookFinished = libraryItems.filter((item) => item.mediaType === "Book" && item.status === "Finished" || item.finishDate).sort((a, b) => b.finishDate!.localeCompare(a.finishDate!))[0];
-  const lastGameFinished = libraryItems.filter((item) => item.mediaType === "Videogame" && item.status === "Finished" || item.finishDate).sort((a, b) => b.finishDate!.localeCompare(a.finishDate!))[0];
+  const lastBookFinished = libraryItems
+    .filter((item) => item.mediaType === "Book" && (item.status === "Finished" || item.finishDate))
+    .sort((a, b) => (b.finishDate ?? "").localeCompare(a.finishDate ?? ""))[0];
+    
+  const lastGameFinished = libraryItems
+    .filter((item) => item.mediaType === "Videogame" && (item.status === "Finished" || item.finishDate))
+    .sort((a, b) => (b.finishDate ?? "").localeCompare(a.finishDate ?? ""))[0];
 
   return (
     <div className={styles.statisticsContainer}>
       <h1>Statistics</h1>
 
-      <Panel variant="secondary">
+      <Panel variant="frosted">
         <div className={styles.statistics}>
 
           <div className={styles.statCard}>
-            <span>BOOKS COUNT</span>
+            <span>Books</span>
             <div className={styles.iconAndCount}>
               <span><FontAwesomeIcon icon={faBook}/></span>
               <span>{totalBooksCount}</span>
@@ -42,17 +47,17 @@ export function Statistics() {
           </div>
 
           <div className={styles.statCard}>
-            <span>STARTED BOOKS</span>
+            <span>Started books</span>
             <span>{startedBooksCount}</span>
           </div>
 
           <div className={styles.statCard}>
-            <span>FINISHED BOOKS</span>
+            <span>Finished books</span>
             <span>{finishedBooksCount}</span>
           </div>
 
           <div className={styles.statCard}>
-            <span>VIDEOGAMES COUNT</span>
+            <span>Videogames</span>
             <div className={styles.iconAndCount}>
               <span><FontAwesomeIcon icon={faGhost}/></span>
               <span>{totalGamesCount}</span>
@@ -60,58 +65,74 @@ export function Statistics() {
           </div>
 
           <div className={styles.statCard}>
-            <span>STARTED VIDEOGAMES</span>
+            <span>Started videogames</span>
             <span>{startedGamesCount}</span>
           </div>
 
           <div className={styles.statCard}>
-            <span>FINISHED VIDEOGAMES</span>
+            <span>Finished videogames</span>
             <span>{finishedGamesCount}</span>
           </div>
         </div>
       </Panel>
 
-      <Panel>
-        <div className={styles.lastFinishedItems}>
 
-          <div className={styles.card}>
-            <span>LAST BOOK FINISHED</span>
-            {lastBookFinished ? (
-              <>
-                <span>{lastBookFinished.finishDate ? `${lastBookFinished.finishDate}` : "[No date]"}</span>
-                
+      <div className={styles.lastFinishedItems}>
+        <Panel variant="frosted">
+          <h2 className={styles.heading}>Last book finished</h2>
+            {lastBookFinished && 
+              <div className={styles.itemCard}>
+
                 <LibraryItemCard 
                   key={lastBookFinished.id} 
                   coverUrl={lastBookFinished.coverUrl} 
                   onClick={() => setEditingItemId(lastBookFinished.id)} 
                 />
-              </>
-            ) : (
-              <span>No data</span>
-            )
-          }
-          </div>
 
-          <div className={styles.card}>
-            <span>LAST GAME FINISHED</span>
-              {lastGameFinished ? (
-                <>
-                  <span>{lastGameFinished.finishDate ? `${lastGameFinished.finishDate}` : "[No date]"}</span>
-                  
-                  <LibraryItemCard 
-                    key={lastGameFinished.id} 
-                    coverUrl={lastGameFinished.coverUrl} 
-                    onClick={() => setEditingItemId(lastGameFinished.id)} 
-                  />
-                </>
-              ) : (
-                <span>No data</span>
-              )
+               <div className={styles.info}>
+                  <h3>{lastBookFinished.title}</h3>
+
+                  <div className={styles.separator}></div>
+
+                  <dl>
+                    <dt>Start date:</dt>
+                    <dd>{lastBookFinished.startDate || "none"}</dd>
+                    <dt>Finish date:</dt>
+                    <dd>{lastBookFinished.finishDate || "none"}</dd>
+                  </dl>
+                </div>
+              </div>
             }
-          </div>
-        </div>
-      </Panel>
+        </Panel>
 
+        <Panel variant="frosted">
+          <h2 className={styles.heading}>Last game finished</h2>
+            {lastGameFinished && 
+              <div className={styles.itemCard}>
+
+                <LibraryItemCard 
+                  key={lastGameFinished.id} 
+                  coverUrl={lastGameFinished.coverUrl} 
+                  onClick={() => setEditingItemId(lastGameFinished.id)} 
+                />
+
+               <div className={styles.info}>
+                  <h3>{lastGameFinished.title}</h3>
+
+                  <div className={styles.separator}></div>
+
+                  <dl>
+                    <dt>Start date:</dt>
+                    <dd>{lastGameFinished.startDate || "none"}</dd>
+                    <dt>Finish date:</dt>
+                    <dd>{lastGameFinished.finishDate || "none"}</dd>
+                  </dl>
+                </div>
+              </div>
+            }
+        </Panel>  
+      </div>
+      
       {editingItem && (
         <Modal title={editingItem.title} onClose={() => setEditingItemId(null)}>
           <LibraryItemForm key={editingItem.id} item={editingItem} />

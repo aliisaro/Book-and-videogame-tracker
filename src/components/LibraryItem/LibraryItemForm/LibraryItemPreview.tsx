@@ -1,7 +1,7 @@
 import styles from "./LibraryItem.module.css";
-import Placeholder from "../../assets/icons/Book.png";
-import { Button } from "../UI/Button/Button";
-import type { NewLibraryItem } from "../../store/LibraryStore";
+import Placeholder from "../../../assets/icons/Book.png";
+import { Button } from "../../UI/Button/Button";
+import type { NewLibraryItem } from "../../../store/LibraryStore";
 
 export function LibraryItemPreview({ item, onAdd }: { item: NewLibraryItem; onAdd: () => void }) {
   return (

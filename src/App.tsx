@@ -4,6 +4,7 @@ import { Dashboard }from "./pages/Dashboard/Dashboard";
 import { Library } from "./pages/Library/LibraryBrowser";
 import { Statistics } from "./pages/Statistics/Statistics";
 import { Notes } from "./pages/Notes/Notes";
+import { Challenges } from "./pages/Challenges/Challenges";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/notes" element={<Notes />} />
           <Route path="/library" element={<Library />} />
           <Route path="/statistics" element={<Statistics/> }/>
+          <Route path="/challenges" element={<Challenges /> }/>
         </Route>
       </Routes>
     </BrowserRouter>

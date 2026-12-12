@@ -10,7 +10,7 @@
   display: grid;
   place-content: center;
   position: relative;
-  font-size: 16px;
+  font-size: var(--font-base);
   font-weight: bold;
 }
 

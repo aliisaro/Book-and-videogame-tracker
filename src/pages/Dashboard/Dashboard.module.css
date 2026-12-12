@@ -1,9 +1,18 @@
 .dashboardContainer {
   display: grid;
-  grid-auto-rows: max-content;
+  grid-template-rows: min-content min-content;
+  min-height: 100%;
   gap: 10px;
 }
 
-.dashboardContainer h1 {
-  color: white;
+.activeItemsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .activeItemsRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }

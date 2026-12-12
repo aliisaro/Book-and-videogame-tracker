@@ -1,0 +1,15 @@
+.challengesContainer {
+  display: grid;
+  grid-template-rows: max-content 1fr;
+  height: 100%;
+  gap: 10px;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 10px;
+}

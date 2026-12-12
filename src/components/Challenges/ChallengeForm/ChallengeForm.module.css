@@ -1,0 +1,13 @@
+.challengeForm {
+	display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+
+.buttons {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+}

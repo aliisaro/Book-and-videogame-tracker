@@ -34,7 +34,7 @@ export function NotePreview({ note, onEdit } : NotePreviewProps) {
       <div className={styles.notePreview}>
 
         <div className={styles.header}>
-          <span className={styles.title}>{note.title}</span>
+          <h2 className={styles.title}>{note.title}</h2>
           <span className={styles.date}>Date: {note?.createdAt}</span>
           <Button 
             type="button" 

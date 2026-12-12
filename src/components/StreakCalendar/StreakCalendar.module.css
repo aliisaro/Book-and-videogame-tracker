@@ -1,5 +1,6 @@
 .calendarContainer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -9,14 +10,13 @@
   align-items: flex-start;
 }
 
-.topRow h3 {
-  font-weight: 700;
-  color: var(--contrast);
+.monthYear {
+  font-size: var(--font-base);
+  font-weight: 500;
 }
 
 .week {
-  font-size: 14px;
-  color: var(--contrast);
+  font-size: var(--font-compact);
 }
 
 .buttons {
@@ -26,51 +26,53 @@
 
 .middleRow {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr  1fr  1fr;
   gap: 10px;
-  padding: 0;
+  overflow: auto;
+  scrollbar-width: none;
 }
 
 .card {
   display: flex;
   justify-content: space-between;
-  padding: 6px 8px;
+  padding: 8px;
   border-radius: 6px;
-  color: var(--contrast);
+  border: var(--semi-transparent-border);
+  gap: 6px;
 }
 
 .card:nth-child(1) {
-  background-color: var(--accent);
+  background-color: var(--accent1);
 }
 
 .card:nth-child(2) {
-  background-color: var(--contrast);
-  color: white;
+  background-color: var(--accent3);
 }
 
 .card:nth-child(3) {
-  background-color: var(--blue);
+  background-color: var(--accent2);
 }
 
-.card > span:first-child {
-  font-size: 12px;
-  width: min-content;
+.title {
+  font-size: var(--font-tiny);
+  font-weight: 500;
 }
 
-.card > span:nth-child(2) {
+.card > div {
   display: flex;
   justify-content: flex-end;
   align-items: baseline;
   gap: 4px;
+  margin-top: auto;
 }
 
 .unit {
-  font-size: 12px;
+  font-size: var(--font-tiny);
 }
 
 .number {
-  font-weight: 700;
-  font-size: 24px;
+  font-weight: 500;
+  font-size: var(--font-medium);
 }
 
 .bottomRow {
@@ -81,40 +83,43 @@
 
 .date, .selectedDate {
   width: 100%;
+  min-width: 0;
   padding: 4px;
   border-radius: 6px;
   text-align: center;
   color: grey;
-  background-color: var(--base);
-  border: solid 2px #c6c6c65f;
+  background-color: var(--cool-white);
+  border: 1px solid var(--cool-white);
 }
 
 .date:hover {
   cursor: pointer;
-  border: 2px solid var(--contrast);
+  border: var(--dark-border);
 }
 
 .dayText {
-  font-size: 12px;
+  display: block;
+  font-size: var(--font-tiny);
 }
 
 .dayNumber {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--contrast);
+  display: block;
+  font-size: var(--font-small);
+  font-weight: 500;
+}
+
+.icon {
+  display: block;
+  font-size: var(--font-tiny);
 }
 
 .selectedDate {
-  transform: scale(1.1);
+  border: var(--dark-border);
 }
 
 .today {
   color: white;
-  background: var(--accent);
-}
-
-.icon {
-  font-size: 10px;
+  background: var(--contrast);
 }
 
 .readAndFreeze {
@@ -123,7 +128,7 @@
 }
 
 .freezeButton {
-  color: var(--blue);
+  background-color: var(--accent2);
 }
 
 .checkmarkContainer {
@@ -131,7 +136,7 @@
   align-items: center;
   justify-content: space-around;  
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--font-small);
   cursor: pointer;
   gap: 6px;
 }
@@ -167,4 +172,26 @@
 
 .checkmarkContainer input:disabled ~ .checkmark {
   opacity: 0.4;
+}
+
+@media (min-width: 768px) {
+  .monthYear {
+    font-size: var(--font-medium);
+  }
+
+  .week { font-size: var(--font-base); }
+
+  .title { 
+    font-size: var(--font-small);
+    padding-bottom: 30px;
+  }
+
+  .number {
+    font-size: var(--font-large);
+  }
+  
+  .unit, .dayText, .checkmarkContainer { font-size: var(--font-small); }
+  .number { font-size: var(--font-xlarge); }
+  .dayNumber { font-size: var(--font-medium); }
+  .icon { font-size: var(--font-small); }
 }

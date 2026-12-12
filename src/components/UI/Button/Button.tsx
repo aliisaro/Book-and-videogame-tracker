@@ -3,6 +3,7 @@ import styles from "./Button.module.css";
 type ButtonProps = {
   type?: "button" | "submit";
   variant?: "default" | "ghost";
+  size?: "medium" | "small"
   active?: boolean;
   disabled?: boolean;
   icon?: string;
@@ -12,8 +13,8 @@ type ButtonProps = {
   className?: string;
 }
 
-export function Button({ variant = "default", active, disabled, icon, onClick, children, type, className }: ButtonProps) {
-  const classes = `${styles.button} ${styles[variant]} ${active ? styles.active : ""} ${className ?? ""}`;
+export function Button({ type, variant = "default", size= "medium", active, disabled, icon, onClick, children, className }: ButtonProps) {
+  const classes = `${styles.button} ${styles[variant]} ${styles[size]} ${active ? styles.active : ""} ${className ?? ""}`;
 
   return (
     <button type={type} onClick={onClick} disabled={disabled} className={classes}>

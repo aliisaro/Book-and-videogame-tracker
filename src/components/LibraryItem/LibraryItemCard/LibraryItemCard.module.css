@@ -16,7 +16,7 @@
   aspect-ratio: 2 / 3;
   border-radius: 6px;
   transition: transform 0.3s ease;
-  background: url("../../assets/icons/Book.png") center / cover; /* shown while the cover loads */
+  background: url("../../../assets/icons/Book.png") center / cover; /* shown while the cover loads */
 }
 
 .item:hover img {
@@ -30,9 +30,8 @@
   border: none;
   padding: 4px 6px;
   border-radius: 10px 0px 4px 0px;
-  font-size: 12px;
-  background-color: var(--accent);
-  color: var(--contrast);
+  font-size: var(--font-tiny);
+  background-color: var(--accent1);
   z-index: 1; 
 }
 
@@ -40,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  background-color: rgba(0, 0, 0, 0.494);
+  background-color: #0000007e;
   color: white;
 }
 
@@ -52,7 +51,7 @@
 }
 
 span[id="Started"],
-span[id="NotStarted"],
+span[id="Not started"],
 span[id="Finished"] {
   opacity: 0.8;
 }
@@ -65,6 +64,6 @@ span[id="Finished"] {
   background-color: var(--green);
 }
 
-span[id="NotStarted"] {
+span[id="Not started"] {
   background-color: var(--red);
 }

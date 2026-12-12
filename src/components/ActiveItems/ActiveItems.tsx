@@ -1,19 +1,19 @@
-import styles from "./CurrentItems.module.css";
+import styles from "./ActiveItems.module.css";
 import { useState } from "react";
 import { useLibraryStore, type MediaType } from "../../store/LibraryStore";
-import { LibraryItemForm } from "../LibraryItem/LibraryItemForm";
+import { LibraryItemForm } from "../LibraryItem/LibraryItemForm/LibraryItemForm";
 import { Modal } from "../UI/Modal/Modal";
 import { ProgressWheel } from "../UI/ProgressWheel/ProgressWheel";
-import { LibraryItemCard } from "../LibraryItem/LibraryItemCard";
+import { LibraryItemCard } from "../LibraryItem/LibraryItemCard/LibraryItemCard";
 import { faChevronLeft, faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Panel } from "../UI/Panel/Panel";
 import { Button } from "../UI/Button/Button";
 import { getBookProgress } from "../../utils/utils";
 
-const MAX_CURRENT_ITEMS = 3;
+const MAX_ACTIVE_ITEMS = 3;
 
-export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
+export function ActiveItems({ mediaType }: { mediaType: MediaType }) {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const activeItems = libraryItems.filter((item) => item.mediaType === mediaType && item.isCurrent);
   
@@ -28,12 +28,12 @@ export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
 
   return (
     <>
-      <Panel>
-        <div className={styles.activeItemContainer}>
-          <h3>
-            <span>{mediaType === "Book" ? "Currently reading" : "Currently playing"}</span>
-            <span className={styles.pagesCount}>{activeItems.length > 0 ? index + 1 : 0}  / {MAX_CURRENT_ITEMS}</span>
-          </h3>
+      <Panel variant="frosted">
+        <div className={styles.activeItemsContainer}>
+          <div className={styles.header}>
+            <h2>{mediaType === "Book" ? "Currently reading" : "Currently playing"}</h2>
+            <span>{activeItems.length > 0 ? index + 1 : 0}  / {MAX_ACTIVE_ITEMS}</span>
+          </div>
         
         {activeItem ? (
           <>
@@ -43,29 +43,40 @@ export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
                 coverUrl={activeItem.coverUrl} 
                 onClick={() => setEditingItemId(activeItem.id)}
               />
-
-              <div className={styles.itemData}>
-                <label>{activeItem.title}</label>
-                <div className={styles.separator}></div>
-                <label>Start date:</label>
-                <span>{activeItem.startDate || "not specified"}</span>
-                <label>Goal date:</label>
-                <span>{activeItem.goalDate || "not specified"}</span>
-              </div>
               
-              <div className={styles.progress}>
+              <div className={styles.itemData}>
                 <ProgressWheel
                   value={String(activeItem.mediaType === "Book" ? bookProgress : activeItem.completionPercentage)}
                 />
-                {activeItem.mediaType === "Book" && activeItem.totalPages > 0 && (
-                  <span>{activeItem.pagesRead} / {activeItem.totalPages}<br />pages</span>
-                )}
+
+                <div className={styles.info}>
+                  <h3>{activeItem.title}</h3>
+                  <div className={styles.separator}></div>
+                  
+                  <dl>
+                    <dt>Start date:</dt>
+                    <dd>{activeItem.startDate || "none"}</dd>
+                    <dt>Goal date:</dt>
+                    <dd>{activeItem.goalDate || "none"}</dd>
+                    {activeItem.mediaType === "Book" && activeItem.totalPages > 0 ? (
+                      <>
+                        <dt>Pages:</dt>
+                        <dd>{activeItem.pagesRead} / {activeItem.totalPages}</dd>
+                      </>
+                    ) : (
+                      <>
+                        <dt>&nbsp;</dt>
+                        <dd></dd>
+                      </>
+                    )}
+                  </dl>
+                </div>
               </div>
             </div>
 
-
             <div className={styles.indexDots}>
               <Button 
+                size="small"
                 disabled={activeItems.length <= 1}
                 onClick={() => setActiveItemIndex((index - 1 + activeItems.length) % activeItems.length)}>
                 <FontAwesomeIcon icon={faChevronLeft}></FontAwesomeIcon>
@@ -79,6 +90,7 @@ export function CurrentItems({ mediaType }: { mediaType: MediaType }) {
               ))}
 
               <Button 
+                size="small"
                 disabled={activeItems.length <= 1}
                 onClick={() => setActiveItemIndex((index + 1) % activeItems.length)}>
                 <FontAwesomeIcon icon={faChevronRight}></FontAwesomeIcon>

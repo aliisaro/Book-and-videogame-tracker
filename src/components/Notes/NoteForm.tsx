@@ -62,16 +62,17 @@ export function NoteForm({ note, onCancel }: NoteFormProps) {
             required 
             type="text" 
             placeholder="Title..." 
-            value={noteTitle} onChange={(e) => setNoteTitle(e.target.value)}>
+            value={noteTitle} 
+            onChange={(e) => setNoteTitle(e.target.value)}>
           </input>
 
           <span className={styles.date}>Date: {note?.createdAt}</span>
         </div>
 
         <div className={styles.source}>
-          <label>Source:</label>
+          <label htmlFor="note-source">Source:</label>
 
-          <select value={noteSource} onChange={(e) => setNoteSource(e.target.value)}>
+          <select id="note-source" value={noteSource} onChange={(e) => setNoteSource(e.target.value)}>
             <option value={0}>No source</option>
             {libraryItems.map((item) => (
               <option id={item.id} value={item.id} >{item.title}</option>

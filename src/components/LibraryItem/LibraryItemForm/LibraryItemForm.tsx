@@ -1,13 +1,13 @@
 import styles from "./LibraryItem.module.css";
-import { Button } from "../UI/Button/Button";
-import { ProgressBar } from "../UI/ProgressBar/ProgressBar";
-import { useState } from "react";
-import { useLibraryStore, type LibraryItemUpdate } from "../../store/LibraryStore";
-import { useNoteStore } from "../../store/NoteStore";
-import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../store/LibraryStore";
-import { showToast } from "../UI/Toast/showToast";
-import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
-import { getBookProgress } from "../../utils/utils";
+import { Button } from "../../UI/Button/Button";
+import { ProgressBar } from "../../UI/ProgressBar/ProgressBar";
+import { useId, useState } from "react";
+import { useLibraryStore, type LibraryItemUpdate } from "../../../store/LibraryStore";
+import { useNoteStore } from "../../../store/NoteStore";
+import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../../store/LibraryStore";
+import { showToast } from "../../UI/Toast/showToast";
+import { confirmDialog } from "../../UI/ConfirmDialog/showConfirm";
+import { getBookProgress } from "../../../utils/utils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLink } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router";
@@ -22,10 +22,12 @@ type DateFieldProps = {
 
 // iOS has no reliable way to empty a date input, so it gets its own clear button
 function DateField({ label, value, onChange }: DateFieldProps) {
+  const id = useId();
+
   return (
     <div>
       <div className={styles.dateHeader}>
-        <label className={styles.fieldLabel}>{label}</label>
+        <label className={styles.fieldLabel} htmlFor={id}>{label}</label>
         {value &&
           <button type="button" className={styles.clearDate} aria-label={`Clear ${label.toLowerCase()}`} onClick={() => onChange(null)}>
             Clear
@@ -33,6 +35,7 @@ function DateField({ label, value, onChange }: DateFieldProps) {
         }
       </div>
       <input
+        id={id}
         type="date"
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value || null)}
@@ -95,7 +98,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
 
       <form className={styles.formContainer} onSubmit={handleSubmit}>
         <div>
-          <label className={styles.fieldLabel}>Notes</label>
+          <span className={styles.fieldLabel}>Notes</span>
           {linkedNotes.map((note) => 
             <Link 
               key={note.id}
@@ -107,7 +110,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
           )}
         </div>
         <div className={styles.radioWrapper}>
-          <label className={styles.fieldLabel}>Current</label>
+          <span className={styles.fieldLabel}>Current</span>
 
           <label className={styles.radio} >
             <input 
@@ -134,7 +137,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
 
         {item.mediaType === "Videogame" && 
           <div className={styles.radioWrapper}>
-            <label className={styles.fieldLabel}>Can be finished</label>
+            <span className={styles.fieldLabel}>Can be finished</span>
 
             <label className={styles.radio} >
               <input 
@@ -162,7 +165,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
 
         {item.mediaType === "Book" && 
           <div className={styles.progressWrapper}>
-            <label className={styles.fieldLabel}>Progress</label>
+            <span className={styles.fieldLabel}>Progress</span>
             <ProgressBar value={bookCompletionPercentage}/>
           </div>
         }
@@ -170,8 +173,9 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
         {item.mediaType === "Book" && 
           <div className={styles.wrapper}>
             <div>
-              <label className={styles.fieldLabel}> Pages read</label>
+              <label className={styles.fieldLabel} htmlFor="pages-read">Pages read</label>
               <input 
+                id="pages-read"
                 type="number" 
                 min={0} 
                 value={form.pagesRead} 
@@ -180,8 +184,9 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
             </div>
 
             <div>
-              <label className={styles.fieldLabel}> Total pages</label>
+              <label className={styles.fieldLabel} htmlFor="total-pages">Total pages</label>
               <input 
+                id="total-pages"
                 type="number" 
                 min={0} 
                 value={form.totalPages} 
@@ -194,15 +199,19 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
    
         {(item.mediaType === "Videogame" && item.canBeFinished) && 
           <div className={styles.progressWrapper}>
-            <label className={styles.fieldLabel}>Progress</label>
+            <span className={styles.fieldLabel}>Progress</span>
             <ProgressBar value={form.completionPercentage}/>
           </div>
         }
 
         <div className={styles.wrapper}>
           <div>
-            <label className={styles.fieldLabel}>Genre</label>
-            <select value={form.genre ?? ""} onChange={(e) => change({ genre: e.target.value || null })}>
+            <label className={styles.fieldLabel} htmlFor="genre">Genre</label>
+            <select 
+              id="genre" 
+              value={form.genre ?? ""} 
+              onChange={(e) => change({ genre: e.target.value || null })}
+            >
               <option value="">None</option>
 
               {genres.map((genreOption) => (
@@ -214,12 +223,18 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
           </div>
 
           <div>
-            <label className={styles.fieldLabel}>Status</label>
-            <select value={form.status} onChange={(e) => change({ status: e.target.value as ProgressStatus })}>
+            <label className={styles.fieldLabel} htmlFor="status">Status</label>
+            <select 
+              id="status" 
+              value={form.status} 
+              onChange={(e) => change({ status: e.target.value as ProgressStatus })}
+            >
+
               <option value="Not started">Not started</option>
               <option value="Started">Started</option>
-              {item.canBeFinished && <option value="Finished">Finished</option>}
-              {!item.canBeFinished && <option value="Played enough">Played enough</option>}
+
+              {item.canBeFinished !== false && <option value="Finished">Finished</option>}
+              {(!item.canBeFinished && item.mediaType === "Videogame") && <option value="Played enough">Played enough</option>}
             </select>
           </div>
         </div>
@@ -227,8 +242,9 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
         <div className={styles.wrapper}>
           {(item.mediaType === "Videogame" && item.canBeFinished) && 
             <div>
-              <label className={styles.fieldLabel}>Completion %</label>
+              <label className={styles.fieldLabel} htmlFor="completion">Completion %</label>
                 <input 
+                  id="completion"
                   type="number" 
                   min={0} 
                   max={100} 

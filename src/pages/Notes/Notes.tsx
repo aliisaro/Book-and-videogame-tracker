@@ -27,7 +27,7 @@ export function Notes () {
   const term = searchTerm.trim().toLowerCase();
 
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const itemsPerPage = 3;
+  const itemsPerPage = 6;
 
   const matchingNotes = notes.filter((note) => {
     // if note is opened from a library item, show only that note
@@ -74,21 +74,19 @@ export function Notes () {
         onSubmit={() => {}}
       />
 
-      <Panel>
+      <Panel variant="frosted">
         <div className={styles.top}>
           <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}> 
             <option id="Newest" value="Newest">Newest</option>
             <option id="Oldest" value="Oldest">Oldest</option>
           </select>
 
-          {linkedNoteId ? ( 
-            <Button onClick={() => setSearchParams({})}>Show all notes</Button>
-            ) : (
-              <div></div>
-            )
-          }
-
-          <Button onClick={() => setIsCreatingNote(true)}>New note</Button>
+          <div className={styles.buttons}>
+            {linkedNoteId && 
+              <Button onClick={() => setSearchParams({})}>Show all notes</Button>
+            }
+            <Button onClick={() => setIsCreatingNote(true)}>New note</Button>
+          </div>
         </div>
 
         <div className={styles.noteList}>

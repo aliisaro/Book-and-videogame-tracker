@@ -1,7 +1,7 @@
 .libraryContainer {
   display: grid;
   grid-template-rows: max-content max-content 1fr;
-  min-height: 100%;
+  height: 100%;
   gap: 10px;
 }
 
@@ -11,18 +11,14 @@
   justify-content: space-between;
 }
 
-.libraryHeader h1 {
-  color: white;
-}
-
 .librarySections {
   display: grid;
-  grid-template-columns: 90px 90px;
+  grid-template-columns: 100px 100px;
   flex-wrap: wrap;
   border-radius: 8px;
-  background-color: var(--base);
+  background-color: var(--base-light);
   box-sizing: border-box;
-  font-size: 14px;
+  font-size: var(--font-base);
 }
 
 .librarySections .sectionRadio {
@@ -37,14 +33,14 @@
   display: block;
   cursor: pointer;
   border-radius: 8px;
-  padding: 6px 0;
+  padding: 6px;
   color: var(--textColor);
   transition: all .15s ease-in-out;
 }
 
 .librarySections .sectionRadio input:checked + .sectionName {
-  background-color: #ffffff;
-  font-weight: 600;
+  background-color: var(--cool-white);
+  font-weight: 500;
 }
 
 .libraryItems {
@@ -71,7 +67,7 @@
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--font-tiny);
 }
 
 .libraryStatusLabels .statusRadio {
@@ -89,7 +85,7 @@
   padding: 4px 8px;
   color: var(--textColor);
   transition: all 0.3s;
-  border: var(--dark-border);
+  border: var(--semi-transparent-border);
   opacity: 0.5;
 }
 
@@ -116,4 +112,10 @@ input[value="Finished"] + .statusName {
 
 input[value="Played enough"] + .statusName { 
   background-color: var(--purple); 
+}
+
+@media (min-width: 768px) {
+  .libraryStatusLabels { 
+    font-size: var(--font-compact); 
+  }
 }

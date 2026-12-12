@@ -2,20 +2,26 @@
   position: fixed;
   inset: 0;
   margin: 0 auto;
-  max-width: var(--app-max-width);
+  width: 100%;
   z-index: 1000;
   display: grid;
   place-items: center; 
   background: rgba(0, 0, 0, 0.4);
-  color: var(--contrast);
 }
 
 .modal {
-  width: 80%;
+  max-width: 420px;
+  max-height: 80%;
+  overflow: auto;
+  scrollbar-width: none;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   margin-bottom: 10px;
+}
+
+.header h2 {
+  font-size: var(--font-medium);
 }

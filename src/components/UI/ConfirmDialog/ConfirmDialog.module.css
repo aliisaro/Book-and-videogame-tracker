@@ -9,7 +9,7 @@
 
 .dialog {
   max-width: 320px;
-  font-size: 14px;
+  font-size: var(--font-compact);
 }
 
 .title {

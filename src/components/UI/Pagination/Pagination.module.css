@@ -2,9 +2,6 @@
 	display: flex;
 	justify-content: center;
 	gap: 4px;
+	margin-top: 16px;
 }
 
-
-.paginationContainer button {
-	font-size: 12px;
-}
