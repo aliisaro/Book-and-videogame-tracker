@@ -1,13 +1,13 @@
 import styles from "./Notes.module.css"
 import { useSearchParams } from "react-router-dom";
-import { NoteForm } from "../../components/Notes/NoteForm";
+import { NoteForm } from "../../components/Notes/NoteForm/NoteForm";
 import { useState } from "react";
 import { Button } from "../../components/UI/Button/Button";
 import { Panel } from "../../components/UI/Panel/Panel";
 import { useNoteStore  } from "../../store/NoteStore";
 import { Pagination } from "../../components/UI/Pagination/Pagination";
 import { SearchBar } from "../../components/UI/SearchBar/SearchBar";
-import { NotePreview } from "../../components/Notes/NotePreview";
+import { NotePreview } from "../../components/Notes//NoteForm/NotePreview";
 import { useLibraryStore } from "../../store/LibraryStore";
 
 export function Notes () {

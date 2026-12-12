@@ -1,12 +1,12 @@
 import styles from "./Note.module.css";
-import { Button } from "../UI/Button/Button";
-import { NoteCard } from "../UI/NoteCard/NoteCard";
-import { NoteEditor } from "./NoteEditor/NoteEditor";
-import { useNoteEditor } from "./NoteEditor/UseNoteEditor";
-import { useNoteStore, type Note } from "../../store/NoteStore";
-import { useLibraryStore } from "../../store/LibraryStore";
-import { showToast } from "../UI/Toast/showToast";
-import { confirmDialog } from "../UI/ConfirmDialog/showConfirm";
+import { Button } from "../../UI/Button/Button";
+import { NoteCard } from "../../UI/NoteCard/NoteCard";
+import { NoteEditor } from "./../NoteEditor/NoteEditor";
+import { useNoteEditor } from "./../NoteEditor/UseNoteEditor";
+import { useNoteStore, type Note } from "../../../store/NoteStore";
+import { useLibraryStore } from "../../../store/LibraryStore";
+import { showToast } from "../../UI/Toast/showToast";
+import { confirmDialog } from "../../UI/ConfirmDialog/showConfirm";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTrash, faEdit, faThumbTack } from "@fortawesome/free-solid-svg-icons";
 
