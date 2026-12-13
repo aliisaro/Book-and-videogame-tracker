@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout/Layout";
-import { UpdatePrompt } from "./components/UpdatePrompt/UpdatePrompt";
+import { UpdatePrompt } from "./components/UI/UpdatePrompt/UpdatePrompt";
 import { Dashboard }from "./pages/Dashboard/Dashboard";
 import { Library } from "./pages/Library/LibraryBrowser";
 import { Statistics } from "./pages/Statistics/Statistics";

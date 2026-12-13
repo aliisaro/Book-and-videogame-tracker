@@ -1,6 +1,6 @@
 import styles from "./UpdatePrompt.module.css";
-import { Button } from "../UI/Button/Button";
-import { Panel } from "../UI/Panel/Panel";
+import { Button } from "../Button/Button";
+import { Panel } from "../Panel/Panel";
 import { useRegisterSW } from 'virtual:pwa-register/react'
 
 export function UpdatePrompt() {

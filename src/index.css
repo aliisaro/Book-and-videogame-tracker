@@ -88,6 +88,7 @@ button:hover {
 select, 
 input[type=date], 
 input[type=number] {
+  align-self: start;
   box-sizing: border-box;
   padding: 0 8px;
   cursor: pointer;
