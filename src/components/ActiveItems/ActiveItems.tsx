@@ -24,7 +24,7 @@ export function ActiveItems({ mediaType }: { mediaType: MediaType }) {
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const editingItem = libraryItems.find((item) => item.id === editingItemId);
 
-  const bookProgress = activeItem && getBookProgress(activeItem.pagesRead, activeItem.totalPages);  
+  const bookProgress = activeItem && getBookProgress(activeItem.pagesRead ?? 0, activeItem.totalPages ?? 0);  
 
   return (
     <>
@@ -58,10 +58,11 @@ export function ActiveItems({ mediaType }: { mediaType: MediaType }) {
                     <dd>{activeItem.startDate || "none"}</dd>
                     <dt>Goal date:</dt>
                     <dd>{activeItem.goalDate || "none"}</dd>
-                    {activeItem.mediaType === "Book" && activeItem.totalPages > 0 ? (
+
+                    {activeItem.mediaType === "Book" && activeItem.totalPages && activeItem.totalPages > 0 ? (
                       <>
                         <dt>Pages:</dt>
-                        <dd>{activeItem.pagesRead} / {activeItem.totalPages}</dd>
+                        <dd>{activeItem.pagesRead ?? 0} / {activeItem.totalPages}</dd>
                       </>
                     ) : (
                       <>
@@ -79,7 +80,7 @@ export function ActiveItems({ mediaType }: { mediaType: MediaType }) {
                 size="small"
                 disabled={activeItems.length <= 1}
                 onClick={() => setActiveItemIndex((index - 1 + activeItems.length) % activeItems.length)}>
-                <FontAwesomeIcon icon={faChevronLeft}></FontAwesomeIcon>
+                <FontAwesomeIcon icon={faChevronLeft} />
               </Button>
 
               {activeItems.map((item, i) => (
@@ -93,7 +94,7 @@ export function ActiveItems({ mediaType }: { mediaType: MediaType }) {
                 size="small"
                 disabled={activeItems.length <= 1}
                 onClick={() => setActiveItemIndex((index + 1) % activeItems.length)}>
-                <FontAwesomeIcon icon={faChevronRight}></FontAwesomeIcon>
+                <FontAwesomeIcon icon={faChevronRight} />
               </Button>
             </div>
           </>

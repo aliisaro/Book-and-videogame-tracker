@@ -21,7 +21,7 @@
 
 .buttons {
   display: flex;
-  gap: 4px;
+  gap: 6px;
 }
 
 .middleRow {
@@ -53,17 +53,17 @@
   background-color: var(--accent2);
 }
 
-.title {
-  font-size: var(--font-tiny);
-  font-weight: 500;
-}
-
 .card > div {
   display: flex;
   justify-content: flex-end;
   align-items: baseline;
   gap: 4px;
   margin-top: auto;
+}
+
+
+.title {
+  font-size: var(--font-tiny);
 }
 
 .unit {

@@ -7,8 +7,8 @@ import { useState } from "react";
 import { ProgressBar } from "../../UI/ProgressBar/ProgressBar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown, faChevronUp } from "@fortawesome/free-solid-svg-icons";
-import { showToast } from "../../UI/Toast/showToast";
-import { getChallengeFinishedCount, getChallengeProgress } from "../../../utils/utils";
+import { getChallengeFinishedCount, getChallengeProgress, getDateDifference, parseDate } from "../../../utils/utils";
+import { confirmDialog } from "../../UI/ConfirmDialog/showConfirm";
 
 type ChallengeCardProps = {
   challenge: Challenge;
@@ -17,41 +17,42 @@ type ChallengeCardProps = {
 
 export function ChallengeCard({ challenge, onEdit } : ChallengeCardProps) {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
-  const updateChallenge = useChallengesStore((state) => state.updateChallenge);
-  
+  const deleteChallenge =  useChallengesStore((state) => state.deleteChallenge);
+
   const [isExpanded, setIsExpanded] = useState(false)
 
-  const handleToggleActivate = () => {
-    if (!challenge.active && !challenge.startDate || !challenge.endDate) {
-      showToast({ title: "Please set a start and end date before activating this challenge.", type: "warning" });
-      return;
-    }
-
-    if (!challenge.active) {
-      updateChallenge(challenge.id, { active: !challenge.active })
-      showToast({ title: "Challenge activated!", type: "success" });
-    } else {
-      updateChallenge(challenge.id, { active: !challenge.active })
-      showToast({ title: "Challenge deactivated!", type: "success" });
-    }
+  const handleDelete = async (id: string) => {
+    const ok = await confirmDialog({title: "Delete challenge", message: "Are you sure you want to delete this challenge?", confirmLabel: "Delete"});
+    if (!ok) return;
+    deleteChallenge(id);
   };
 
   return (
     <Panel variant="frosted">
       <div key={challenge.id} className={styles.card}>
         <h2>
-          {challenge.title}   
-          <span> ({getChallengeFinishedCount(libraryItems, challenge)} / {challenge.goal})</span>
+          {challenge.title}
+
+          {getChallengeProgress(libraryItems, challenge) != 100 &&
+            <span>({getChallengeFinishedCount(libraryItems, challenge)} / {challenge.goal})</span>
+          }
+
+          {challenge.endDate && getDateDifference(parseDate(challenge.endDate), new Date()) === 0 &&
+            <span>Expired</span>
+          }
+
+          {getChallengeProgress(libraryItems, challenge) === 100 &&
+            <span>Completed</span>
+          } 
         </h2>
         
         <div className={styles.buttons}> 
           <Button 
+            size="small" 
             type="button" 
-            variant="ghost" 
-            active={challenge.active}
-            onClick={() => handleToggleActivate()}
+            onClick={() => handleDelete(challenge.id)}
             >
-            {!challenge.active ? "Activate" : "Deactivate"}
+            Delete
           </Button>
 
           <Button size="small" onClick={onEdit}>Edit</Button>
@@ -62,16 +63,24 @@ export function ChallengeCard({ challenge, onEdit } : ChallengeCardProps) {
         </div>
 
         <div className={styles.progressBar}>
-          <ProgressBar value={getChallengeProgress(libraryItems, challenge)}></ProgressBar>
+          <ProgressBar value={getChallengeProgress(libraryItems, challenge)} />
+
         </div>
 
         {isExpanded && 
           <div className={styles.cardContent}>
-            <label>Start date:  </label>
-            <span>{challenge.startDate}</span>
-              
-            <label>End date:  </label>
-            <span>{challenge.endDate}</span>
+            {challenge.startDate && challenge.endDate ? (
+              <>
+                <label>Start: {challenge.startDate}</label>
+                  
+                <label>End: {challenge.endDate}</label>
+
+                <label>Days left: {getDateDifference(parseDate(challenge.endDate), new Date())}</label>
+              </>
+             ) : (
+                <label>No deadline</label>
+              )
+            }
           </div>
         }
       </div> 

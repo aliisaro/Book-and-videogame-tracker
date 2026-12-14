@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useLibraryStore, type NewLibraryItem } from "../../store/LibraryStore";
 import { bookGenres, gameGenres, type MediaType, MediaTypes, ProgressStatuses } from "../../store/LibraryStore";
 import { LibraryItemCard } from "../../components/LibraryItem/LibraryItemCard/LibraryItemCard";
+import { RadioGroup } from "../../components/UI/Radio/RadioGroup";
 import { Pagination } from "../../components/UI/Pagination/Pagination";
 import { LibraryItemForm } from "../../components/LibraryItem/LibraryItemForm/LibraryItemForm";
 import { LibraryItemPreview } from "../../components/LibraryItem/LibraryItemForm/LibraryItemPreview";
@@ -58,7 +59,7 @@ export function Library() {
   const addLibraryItem = useLibraryStore((state) => state.addLibraryItem);
 
   // ---------- state ----------
-  const [section, setSection] = useState("Book")
+  const [currentSection, setCurrentSection] = useState("Book")
   const [currentStatus, setCurrentStatus] = useState("All");
   const [genre, setGenre] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
@@ -69,8 +70,8 @@ export function Library() {
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   // ---------- derived data ----------
-  const mediaType: MediaType = section === "Book" ? "Book" : "Videogame";
-  const genres = section === "Book" ? bookGenres : gameGenres;
+  const mediaType: MediaType = currentSection === "Book" ? "Book" : "Videogame";
+  const genres = currentSection === "Book" ? bookGenres : gameGenres;
   const statusOptions = ["All", ...ProgressStatuses].filter((status) => status !== "Played enough" || mediaType === "Videogame");
 
   const itemsByExternalId = new Map(libraryItems.map((item) => [item.externalId, item]));
@@ -143,18 +144,16 @@ export function Library() {
     <div className={styles.libraryContainer}>
       <div className={styles.libraryHeader}>
         <h1>Library</h1>
+        
         <div className={styles.librarySections}>
-          {MediaTypes.map((sectionName) => (
-            <label key={sectionName} className={styles.sectionRadio}>
-              <input
-                type="radio"
-                name="section"
-                checked={section === sectionName}
-                onChange={() => changeFilter(() => { setSection(sectionName); setGenre("All")})}
-              />
-              <span className={styles.sectionName}>{sectionName}</span>
-            </label>
-          ))}
+          <RadioGroup 
+            options={[...MediaTypes]} 
+            current={currentSection} 
+            onChange={(section) => changeFilter(() => {
+              setCurrentSection(section);
+              setGenre("All");
+            })}
+            />
         </div>
       </div>
 

@@ -86,6 +86,7 @@ button:hover {
 }
 
 select, 
+input[type=text], 
 input[type=date], 
 input[type=number] {
   align-self: start;
@@ -99,6 +100,7 @@ input[type=number] {
 }
 
 select:focus,
+input[type=text],
 input[type=date],
 input[type=number] {
   border: 1px solid grey;

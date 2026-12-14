@@ -52,9 +52,7 @@ export const useNoteStore = create<NoteStore>()(
         },
 
         deleteNote: (id) => {
-          set((state) => ({
-            notes: state.notes.filter((note) => note.id !== id),
-          })
+          set((state) => ({notes: state.notes.filter((note) => note.id !== id)})
         )},
       }),
     { name: "Note-storage", version: 1 },

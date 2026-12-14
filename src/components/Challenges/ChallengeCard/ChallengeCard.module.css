@@ -6,7 +6,13 @@
 }
 
 .card h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: var(--font-base);
+  overflow: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
 }
 
 .card h2 span {
@@ -33,25 +39,28 @@
   display: flex;
   gap: 10px;
   align-items: center;
+  overflow: auto;
+  scrollbar-width: none;
+  margin-top: 8px;
 }
 
 .cardContent label {
-  font-size: var(--font-compact);
-  font-weight: 500;
-}
-
-.cardContent span {
   font-size: var(--font-tiny);
   padding: 0 8px 0 8px;
   border-radius: 10px;
+  white-space: nowrap;
 }
 
-.cardContent span:first-of-type {
+.cardContent label:first-of-type {
   background-color: var(--accent1);
 }
 
-.cardContent span:last-of-type {
+.cardContent label:nth-of-type(2) {
   background-color: var(--accent2);
+}
+
+.cardContent label:last-of-type {
+  background-color: var(--accent3);
 }
 
 @media(min-width: 768px) {
@@ -60,6 +69,6 @@
   }
 
   .card h2 span {
-    font-size: var(--font-base);
+    font-size: var(--font-compact);
   }
 }

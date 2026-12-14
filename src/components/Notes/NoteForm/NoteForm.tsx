@@ -8,10 +8,9 @@ import { NoteEditor } from "./../NoteEditor/NoteEditor"
 import { useNoteEditor } from "./../NoteEditor/UseNoteEditor";
 import type { JSONContent } from "@tiptap/react";
 import { showToast } from "../../UI/Toast/showToast";
-import { confirmDialog } from "../../UI/ConfirmDialog/showConfirm";
 import { MenuBar } from "./../MenuBar/Menubar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCheck, faTrash, faCancel } from "@fortawesome/free-solid-svg-icons";
+import { faCheck, faCancel } from "@fortawesome/free-solid-svg-icons";
 import { useLibraryStore } from "../../../store/LibraryStore";
 
 type NoteFormProps = {
@@ -23,7 +22,6 @@ export function NoteForm({ note, onCancel }: NoteFormProps) {
   const libraryItems = useLibraryStore((state) => state.libraryItems);
   const addNote = useNoteStore((state) => state.addNote);
   const updateNote = useNoteStore((state) => state.updateNote);
-  const deleteNote = useNoteStore((state) => state.deleteNote);
 
   const [noteTitle, setNoteTitle] = useState(note?.title ?? "");
   const [noteSource, setNoteSource] = useState(note?.libraryItemId ?? "");
@@ -44,13 +42,6 @@ export function NoteForm({ note, onCancel }: NoteFormProps) {
       showToast({ title: "New note created!", type: "success" });
     }
     onCancel();
-  };
-
-  const handleDeleteNote = async (noteId: string) => {
-		const ok = await confirmDialog({title: "Delete note", message: "Are you sure you want to delete this note?", confirmLabel: "Delete"});
-		if (!ok) return;
-		deleteNote(noteId);
-		showToast({ title: "Note deleted", type: "success" });
   };
 
   return (
@@ -86,9 +77,6 @@ export function NoteForm({ note, onCancel }: NoteFormProps) {
           {editor && <MenuBar editor={editor} />}
 
           <div className={styles.buttons}>
-            {note && (
-              <Button type="button" variant="ghost" onClick={() => handleDeleteNote(note.id)}><FontAwesomeIcon icon={faTrash}/></Button>
-            )}
             <Button type="button" variant="ghost" onClick={onCancel}><FontAwesomeIcon icon={faCancel}/></Button>
             <Button type="submit" variant="ghost"><FontAwesomeIcon icon={faCheck}/></Button>
           </div>

@@ -4,28 +4,65 @@ import { ChallengeForm } from "../../components/Challenges/ChallengeForm/Challen
 import { useChallengesStore } from "../../store/ChallengeStore";
 import { useState } from "react";
 import { Modal } from "../../components/UI/Modal/Modal";
+import { Button } from "../../components/UI/Button/Button";
+import { RadioGroup } from "../../components/UI/Radio/RadioGroup";
+import { useLibraryStore } from "../../store/LibraryStore";
+import { getChallengeProgress, getToday } from "../../utils/utils";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPlus } from "@fortawesome/free-solid-svg-icons";
+
+const Sections = ["All", "Active", "Expired", "Completed"];
 
 export function Challenges() {
   const challenges = useChallengesStore((state) => state.challenges);
+  const libraryItems = useLibraryStore((state) => state.libraryItems);
 
+  const [currentSection, setCurrentSection] = useState("All");
   const [editingChallengeId, setEditingChallengeId] = useState<string | null>(null); 
-  
+  const [openForm, setOpenForm] = useState(false); 
+
+  const filteredChallenges = challenges.filter((challenge) =>
+    currentSection === "All" || 
+    (currentSection === "Active" && challenge.endDate) ||
+    (currentSection === "Expired" && challenge.endDate && challenge.endDate < getToday()) ||
+    (currentSection === "Completed" && getChallengeProgress(libraryItems, challenge) === 100)
+  );
+
   return (
     <div className={styles.challengesContainer}>
-      <h1>Challenges</h1>
-        <div className={styles.cardList}>
 
-          {challenges.map((challenge) => 
-            <ChallengeCard key={challenge.id} challenge={challenge} onEdit={() => setEditingChallengeId(challenge.id)}/>
-          )}
-        </div>
+      <div className={styles.header}>
+        <h1>Challenges</h1>
+        
+        <RadioGroup
+          options={Sections} 
+          current={currentSection} 
+          onChange={(section) => setCurrentSection(section)} 
+        />
+      </div>
 
-        {challenges.map((challenge) => challenge.id === editingChallengeId &&
-          <Modal title={"Challenge: " + challenge.title} onClose={() => setEditingChallengeId(null)} > 
-            <ChallengeForm challenge={challenge} onCancel={() => setEditingChallengeId(null)}/>
-          </Modal>
+      <div className={styles.cardList}>
+        {filteredChallenges.map((challenge) => 
+          <ChallengeCard key={challenge.id} challenge={challenge} onEdit={() => setEditingChallengeId(challenge.id)}/>
+        )}
+      </div>
+
+      {challenges.map((challenge) => challenge.id === editingChallengeId &&
+        <Modal title={"Challenge: " + challenge.title} onClose={() => setEditingChallengeId(null)} > 
+          <ChallengeForm challenge={challenge} />
+        </Modal>
         )
       }
+
+      {openForm &&
+        <Modal title="Create new challenge" onClose={() => setOpenForm(false)}>
+          <ChallengeForm />
+        </Modal>
+      }
+
+      <div className={styles.button}>
+        <Button onClick={() => setOpenForm(true)}><FontAwesomeIcon icon={faPlus} /> New challenge</Button>
+      </div>
     </div>
   );
 }

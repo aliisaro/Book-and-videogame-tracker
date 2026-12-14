@@ -22,14 +22,13 @@
   min-width: 0;
 }
 
-.coverAndInfo ul li:first-child,
-.coverAndInfo ul li:nth-child(2) {
+.coverAndInfo ul li:first-child {
   font-weight: 700;
   font-size: var(--font-compact);
 }
 
 .coverAndInfo ul li:last-child {
-  font-size: var(--font-small);
+  font-size: var(--font-compact);
   overflow-y: auto;
   white-space: pre-line;
   overflow-wrap: anywhere;
@@ -46,47 +45,15 @@
 
 .fieldLabel {
   display: block;
-  font-weight: 700;
+  font-weight: 500;
   margin-bottom: 6px;
   font-size: var(--font-compact);
 }
 
-.formContainer input:not([type="radio"]), .formContainer select {
+.formContainer input:not([type="radio"]), 
+.formContainer select {
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
-  margin-bottom: 10px;
-}
-
-.radioWrapper {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 4px;
-  margin: 6px 0;
-}
-
-.radio {
-  background-color: var(--contrast);
-  border: 2px solid var(--contrast);
-  text-align: center;
-  border-radius: 8px;
-  padding: 4px 8px;
-  color: white;
-  cursor: pointer;
-  transition: all 0.3s ease-out;
-  font-size: var(--font-small);
-}
-
-.radioWrapper input {
-  display: none;
-}
-
-.radio:has(input:checked) {
-  border-color: var(--accent1);
-  color: var(--accent1);
-}
-
-.progressWrapper {
   margin-bottom: 10px;
 }
 
@@ -96,24 +63,41 @@
   gap: 10px;
 }
 
-.dateHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+.progressWrapper {
+  margin-bottom: 10px;
 }
 
-.clearDate {
-  padding: 0;
-  border: none;
-  background: none;
+.radioWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.radio {
+  background-color: var(--contrast);
+  border: 2px solid white;
+  text-align: center;
+  border-radius: 8px;
+  padding: 4px 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease-out;
   font-size: var(--font-small);
-  text-decoration: underline;
+}
+
+.radio input {
+  display: none;
+}
+
+.radio:has(input:checked) {
+  border-color: var(--accent1);
+  color: var(--accent1);
 }
 
 .formButtons {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 6px;
 }
 
 .addButton {

@@ -20,7 +20,10 @@ export function LibraryItemCard({ coverUrl, status, onClick, onAdd }: LibraryIte
       }
 
       {onAdd && 
-        <button className={styles.addButton} onClick={onAdd}>
+        <button
+          className={styles.addButton}
+          onClick={(e) => { e.stopPropagation(); onAdd();}}
+        >
           Add to library
         </button>
       }

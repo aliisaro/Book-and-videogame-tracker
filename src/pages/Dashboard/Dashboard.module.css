@@ -5,6 +5,10 @@
   gap: 10px;
 }
 
+.dashboardContainer h1 {
+  font-size: var(--font-large);
+}
+
 .activeItemsRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -12,6 +16,10 @@
 }
 
 @media (min-width: 768px) {
+  .dashboardContainer h1 {
+    font-size: var(--font-xlarge);
+  }
+
   .activeItemsRow {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }

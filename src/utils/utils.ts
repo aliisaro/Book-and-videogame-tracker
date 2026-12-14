@@ -27,6 +27,15 @@ export function getMonday(date: Date): Date {
   return monday;
 }
 
+export function getDateDifference(date1: Date, date2: Date):number {
+
+  if (date1 < date2) { return 0 };
+
+  const difference = Math.ceil((date1.getTime() - date2.getTime()) / (1000 * 60 * 60 * 24));
+
+  return difference;
+}
+
 // ISO week number of any date: weeks start on Monday, and week 1 is the week with the year's first Thursday
 export function getWeekNumber(today = new Date()): number {
   const thursday = new Date(today.getFullYear(), today.getMonth(), today.getDate()); // midnight, so whole days are counted
@@ -137,17 +146,14 @@ export function getBestStreakDate(daysRead: string[], frozenDays: string[]): str
 }
 
 export function getBookProgress(pagesRead: number, totalPages: number): number {
-  // can't divide by 0
   if (totalPages == 0 ) {
     return 0;
   }
 
-  // can't use negative numbers
   if (totalPages < 0 || pagesRead < 0) {
     return 0;
   }
 
-  // result can't be more than 100, needs to be a whole number
   const progress = Math.min(100, Math.round((pagesRead / totalPages) * 100));
 
   return progress;
@@ -155,14 +161,15 @@ export function getBookProgress(pagesRead: number, totalPages: number): number {
 
 export function getChallengeFinishedCount(libraryItems: LibraryItem[], challenge: Challenge): number {
   const { startDate, endDate } = challenge;
-  if (!startDate || !endDate) return 0;
 
-  const finishedItemsCount = 
-    libraryItems.filter((item) => item.status === "Finished" 
+  const finishedItemsCount =
+  
+  libraryItems.filter((item) =>
+    item.status === "Finished"
     && (!challenge.genre || item.genre === challenge.genre)
-    && item.mediaType === challenge.mediaType 
-    && item.finishDate 
-    && item.finishDate >= startDate && item.finishDate <= endDate).length;
+    && item.mediaType === challenge.mediaType
+    && (!(startDate && endDate) || (item.finishDate && item.finishDate >= startDate && item.finishDate <= endDate))
+    ).length;
 
   return finishedItemsCount;
 }

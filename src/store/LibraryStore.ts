@@ -28,8 +28,8 @@ export type LibraryItem = {
   description: string;
   year: number | null;
   mediaType: MediaType;
-  pagesRead: number;
-  totalPages: number;
+  pagesRead: number | null;
+  totalPages: number | null;
   completionPercentage: number;
   genre: string | null;
   status: ProgressStatus;

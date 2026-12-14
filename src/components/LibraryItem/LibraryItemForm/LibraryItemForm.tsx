@@ -1,7 +1,8 @@
 import styles from "./LibraryItem.module.css";
 import { Button } from "../../UI/Button/Button";
 import { ProgressBar } from "../../UI/ProgressBar/ProgressBar";
-import { useId, useState } from "react";
+import { DateField } from "../../UI/DateField/DateField";
+import { useState } from "react";
 import { useLibraryStore, type LibraryItemUpdate } from "../../../store/LibraryStore";
 import { useNoteStore } from "../../../store/NoteStore";
 import { bookGenres, gameGenres, type ProgressStatus, type LibraryItem } from "../../../store/LibraryStore";
@@ -14,36 +15,6 @@ import { Link } from "react-router";
 
 const MAX_CURRENT_ITEMS = 3;
 
-type DateFieldProps = {
-  label: string;
-  value: string | null;
-  onChange: (value: string | null) => void;
-};
-
-// iOS has no reliable way to empty a date input, so it gets its own clear button
-function DateField({ label, value, onChange }: DateFieldProps) {
-  const id = useId();
-
-  return (
-    <div>
-      <div className={styles.dateHeader}>
-        <label className={styles.fieldLabel} htmlFor={id}>{label}</label>
-        {value &&
-          <button type="button" className={styles.clearDate} aria-label={`Clear ${label.toLowerCase()}`} onClick={() => onChange(null)}>
-            Clear
-          </button>
-        }
-      </div>
-      <input
-        id={id}
-        type="date"
-        value={value ?? ""}
-        onChange={(e) => onChange(e.target.value || null)}
-      />
-    </div>
-  );
-}
-
 export function LibraryItemForm({ item } : { item: LibraryItem }) {
   const genres = item.mediaType === "Book" ? bookGenres : gameGenres;
   const deleteLibraryItem = useLibraryStore((state) => state.deleteLibraryItem);
@@ -51,8 +22,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
 
   const [changes, setChanges] = useState<LibraryItemUpdate>({});
   const form = { ...item, ...changes };
-
-  const bookCompletionPercentage = getBookProgress(form.pagesRead, form.totalPages);
+  const change = (update: LibraryItemUpdate) => setChanges((previous) => ({ ...previous, ...update }));
   
   const notes = useNoteStore((state) => state.notes);
   const linkedNotes = notes.filter((note) => note.libraryItemId === item.id);
@@ -60,8 +30,6 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
   const currentCount = libraryItems.filter((other) => other.mediaType === item.mediaType && other.isCurrent && other.id !== item.id).length;
   const limitReached = !item.isCurrent && currentCount >= MAX_CURRENT_ITEMS;
 
-  const change = (update: LibraryItemUpdate) => setChanges((previous) => ({ ...previous, ...update }));
-  
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -109,10 +77,11 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
             </Link>
           )}
         </div>
+        
         <div className={styles.radioWrapper}>
           <span className={styles.fieldLabel}>Current</span>
 
-          <label className={styles.radio} >
+          <label className={styles.radio}>
             <input 
               id="active-yes" 
               type="radio" 
@@ -166,7 +135,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
         {item.mediaType === "Book" && 
           <div className={styles.progressWrapper}>
             <span className={styles.fieldLabel}>Progress</span>
-            <ProgressBar value={bookCompletionPercentage}/>
+            <ProgressBar value={getBookProgress(form.pagesRead ?? 0, form.totalPages ?? 0)}/>
           </div>
         }
 
@@ -178,7 +147,7 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
                 id="pages-read"
                 type="number" 
                 min={0} 
-                value={form.pagesRead} 
+                value={form.pagesRead || ""} 
                 onChange={(e) => change({ pagesRead: e.target.valueAsNumber || 0 })}
               />
             </div>
@@ -189,9 +158,9 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
                 id="total-pages"
                 type="number" 
                 min={0} 
-                value={form.totalPages} 
+                value={form.totalPages || ""} 
                 onChange={(e) => 
-                change({ totalPages: e.target.valueAsNumber || 0 })}
+                change({ totalPages: e.target.valueAsNumber || null })}
               />
             </div>
           </div>
@@ -253,9 +222,23 @@ export function LibraryItemForm({ item } : { item: LibraryItem }) {
                 />
             </div>
           }
-            <DateField label="Start date" value={form.startDate} onChange={(startDate) => change({ startDate })} />
-            <DateField label="Finish date" value={form.finishDate} onChange={(finishDate) => change({ finishDate })} />
-            <DateField label="Goal date" value={form.goalDate} onChange={(goalDate) => change({ goalDate })} />
+            <DateField 
+              label="Start date" 
+              value={form.startDate} 
+              onChange={(startDate) => change({ startDate })} 
+            />
+
+            <DateField 
+              label="Finish date" 
+              value={form.finishDate} 
+              onChange={(finishDate) => change({ finishDate })} 
+            />
+
+            <DateField 
+              label="Goal date" 
+              value={form.goalDate} 
+              onChange={(goalDate) => change({ goalDate })} 
+            />
         </div>
 
         <div className={styles.formButtons}>
