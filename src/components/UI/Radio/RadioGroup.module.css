@@ -1,12 +1,17 @@
 .sections {
   display: flex;
-  flex-wrap: wrap;
+  flex-grow: 1;
   color: var(--contrast);
   background-color: var(--base-light);
-  font-size: var(--font-compact);
+  font-size: var(--font-base);
   align-items: center;
   border-radius: 8px;
   padding: 4px;
+}
+
+.sectionRadio {
+  flex: 1;
+  text-align: center;
 }
 
 .sectionRadio input {
@@ -14,6 +19,7 @@
 }
 
 .sectionRadio .sectionName {
+  display: block;
   cursor: pointer;
   transition: all .15s ease-in-out;
   border-radius: 6px;
@@ -23,10 +29,4 @@
 .sectionRadio input:checked + .sectionName {
   font-weight: 500;
   background-color: var(--cool-white);
-}
-
-@media(min-width: 768px) {
-  .sections {
-    font-size: var(--font-base);
-  }
 }

@@ -8,17 +8,13 @@
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
 }
 
 .header h1 {
+  flex-grow: 999;
   font-size: var(--font-large);
-}
-
-.header > :last-child {
-  margin-left: auto;
 }
 
 .cardList {

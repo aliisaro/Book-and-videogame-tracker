@@ -25,8 +25,8 @@ export function UpdatePrompt() {
             <span>New version available</span>
             
             <div className={styles.buttons}>
-              <Button size="small" variant="ghost" onClick={() => setNeedRefresh(false)}>Close</Button>
-              <Button size="small" onClick={() => updateServiceWorker(true)}>Update</Button>
+              <Button variant="ghost" onClick={() => setNeedRefresh(false)}>Close</Button>
+              <Button onClick={() => updateServiceWorker(true)}>Update</Button>
             </div>
           </div>
         </Panel>

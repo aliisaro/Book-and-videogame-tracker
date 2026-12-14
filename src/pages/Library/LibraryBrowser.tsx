@@ -88,7 +88,7 @@ export function Library() {
   const shownItems = showSearchResults ? searchResults.items : filteredLibrary;
 
   // ---------- Pagination ----------
-  const itemsPerPage = 9;
+  const itemsPerPage = 27;
   const totalPages = Math.ceil(shownItems.length / itemsPerPage);
   const page = Math.min(currentPage, Math.max(totalPages, 1));
   const startIndex = (page - 1) * itemsPerPage;

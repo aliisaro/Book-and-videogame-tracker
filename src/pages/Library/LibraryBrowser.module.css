@@ -8,11 +8,17 @@
 .libraryHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .libraryHeader h1 {
+  flex-grow: 999;
   font-size: var(--font-large);
+}
+
+.librarySections {
+  flex-grow: 1;
 }
 
 .libraryItems {
