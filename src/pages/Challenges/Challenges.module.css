@@ -1,6 +1,6 @@
 .challengesContainer {
   display: grid;
-  grid-template-rows: max-content 1fr;
+  grid-template-rows: max-content minmax(0, 1fr) max-content;
   height: 100%;
   gap: 10px;
 }
@@ -32,9 +32,7 @@
 }
 
 .button {
-  position: fixed;
-  bottom: 64px;
-  justify-self: flex-end;
+  justify-self: end;
   white-space: nowrap;
 }
 

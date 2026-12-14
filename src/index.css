@@ -97,6 +97,7 @@ input[type=number] {
   border: 1px solid #aaa;
   outline: none;
   background-color: var(--cool-white);
+  min-height: 24px;
 }
 
 select:focus,
@@ -150,6 +151,7 @@ input[type=date]::-webkit-date-and-time-value {
   --blue: #6bcbff;
   --purple: #b36bff;
 }
+
 @media (min-width: 768px) {
   :root {
     --font-small: 16px;
