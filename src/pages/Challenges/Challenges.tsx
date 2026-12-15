@@ -22,8 +22,11 @@ export function Challenges() {
   const [openForm, setOpenForm] = useState(false); 
 
   const filteredChallenges = challenges.filter((challenge) =>
-    currentSection === "All" || 
-    (currentSection === "Active" && challenge.endDate) ||
+    (currentSection === "All") ||
+    (currentSection === "Active" &&
+      getChallengeProgress(libraryItems, challenge) < 100 &&
+      (!challenge.startDate || challenge.startDate <= getToday()) &&
+      (!challenge.endDate || challenge.endDate >= getToday())) ||
     (currentSection === "Expired" && challenge.endDate && challenge.endDate < getToday()) ||
     (currentSection === "Completed" && getChallengeProgress(libraryItems, challenge) === 100)
   );
