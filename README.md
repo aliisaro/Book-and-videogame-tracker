@@ -42,8 +42,7 @@ A personal library for tracking the books you read and the video games you play.
 - [x] Statistics about your library
 - [x] Reading challenges with progress tracking
 - [x] Installable as a PWA
-- [ ] Create your own challenges
-- [ ] Monthly challenges and completion history
+- [x] Create your own challenges
 - [ ] Expandable notes
 - [ ] UI/UX improvements
 
