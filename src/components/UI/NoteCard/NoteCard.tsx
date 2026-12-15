@@ -2,7 +2,6 @@ import styles from "./NoteCard.module.css";
 
 type NoteCardProps = {
   children: React.ReactNode;
-  // fixed height in the list by default, grows with its content (up to the screen) when expanded
   expanded?: boolean;
 }
 
