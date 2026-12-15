@@ -24,7 +24,7 @@ export function Modal({ title, onClose, noPanel = false, children }: ModalProps)
             <Button variant="ghost" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
           </div>
 
-          <div>
+          <div className={styles.content}>
             {children}
           </div>
         </Panel>

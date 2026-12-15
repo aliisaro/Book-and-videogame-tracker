@@ -10,10 +10,12 @@
 }
 
 .modal {
-  max-width: 420px;
-  max-height: 100%;
-  overflow: auto;
-  scrollbar-width: none;
+  height: auto;
+  max-height: 70dvh;
+  width: 80vw;
+  min-width: 0;
+  max-width: 80vw;
+  padding: 16px;
 }
 
 .bare {
@@ -31,4 +33,21 @@
 
 .header h2 {
   font-size: var(--font-medium);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+@media(min-width: 768px) {
+  .modal {
+    max-width: 60dvh;
+    max-height: 90dvh;
+  }
 }
