@@ -43,7 +43,8 @@ A personal library for tracking the books you read and the video games you play.
 - [x] Reading challenges with progress tracking
 - [x] Installable as a PWA
 - [x] Create your own challenges
-- [ ] Expandable notes
+- [x] Expandable notes
+- [ ] Testing
 - [ ] UI/UX improvements
 
 ## Tech stack

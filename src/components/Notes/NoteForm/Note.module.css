@@ -9,7 +9,7 @@
 
 .header {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) max-content  max-content;
+	grid-template-columns: minmax(0, 1fr) repeat(2, min-content);
 }
 
 .addNoteForm input,
@@ -24,24 +24,6 @@
 	appearance: none;
 }
 
-.source {
-	display: flex;
-	gap: 10px;
-	width: 100%;
-}
-
-.source select {
-	font-size: var(--font-base);
-}
-
-.source select option {
-	font-size: var(--font-small);
-}
-
-.addNoteForm input:focus {
-	outline: none;
-}
-
 .title {
   font-size: var(--font-large);
   white-space: nowrap;
@@ -50,8 +32,22 @@
   min-width: 0;
 }
 
-.date {
+.dates {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
 	font-size: var(--font-compact);
+}
+
+.source,
+.source select,
+.source select option {
+	display: flex;
+	font-size: var(--font-compact);
+}
+
+.addNoteForm input:focus {
+	outline: none;
 }
 
 .footer,

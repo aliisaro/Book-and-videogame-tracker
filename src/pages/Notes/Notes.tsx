@@ -17,12 +17,15 @@ export function Notes () {
   // id of the note being edited, null = none
   const [isCreatingNote, setIsCreatingNote] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
+  
+  // keep the edit form expanded if the note was expanded when Edit was pressed
+  const [editStartsExpanded, setEditStartsExpanded] = useState(false);
 
   // ---------- Pagination with sorting and filtering by search term----------
   const [searchParams, setSearchParams] = useSearchParams();
   const linkedNoteId = searchParams.get("note");
 
-  const [sortOrder, setSortOrder] = useState("Newest");
+  const [sortOrder, setSortOrder] = useState("Last updated");
   const [searchTerm, setSearchTerm] = useState("");
   const term = searchTerm.trim().toLowerCase();
 
@@ -53,6 +56,12 @@ export function Notes () {
       return 1;
     }
 
+    if (sortOrder === "Last updated") {
+      const aTime = a.updatedAt ?? a.createdAt;
+      const bTime = b.updatedAt ?? b.createdAt;
+      return bTime.localeCompare(aTime);
+    }
+
     if (sortOrder === "Oldest") {
       return a.createdAt.localeCompare(b.createdAt)
     }
@@ -79,6 +88,7 @@ export function Notes () {
           <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}> 
             <option id="Newest" value="Newest">Newest</option>
             <option id="Oldest" value="Oldest">Oldest</option>
+            <option id="Last updated" value="Last updated">Last updated</option>
           </select>
 
           <div className={styles.buttons}>
@@ -90,19 +100,23 @@ export function Notes () {
         </div>
 
         <div className={styles.noteList}>
-         {isCreatingNote &&
-            <NoteForm onCancel={() => setIsCreatingNote(false)} />
+          {isCreatingNote && 
+            <NoteForm  onCancel={() => setIsCreatingNote(false)} />
           }
 
           {paginatedNotes.map((note) => note.id === editingNoteId ? (
-            <NoteForm key={note.id} note={note} onCancel={() => setEditingNoteId(null)} />
+              <NoteForm key={note.id} note={note} startExpanded={editStartsExpanded} onCancel={() => setEditingNoteId(null)} />
             ) : (
-             <NotePreview key={note.id} note={note} onEdit={() => setEditingNoteId(note.id)}></NotePreview>
+              <NotePreview
+                key={note.id}
+                note={note}
+                onEdit={(wasExpanded) => { setEditStartsExpanded(wasExpanded); setEditingNoteId(note.id); }}
+              />
             )
           )}
         </div>
 
-        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage}></Pagination>
+        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage}/>
       </Panel>
 
     </div>

@@ -22,3 +22,23 @@
   min-height: 100%;
   overflow-x: clip;
 }
+
+.expanded {
+  display: flex;
+  flex-direction: column;
+  height: 70dvh;
+  max-width: 45dvh;
+  min-height: calc(var(--line) * 12);
+}
+
+.expanded .noteContent {
+  flex: 1;
+  min-height: auto;
+}
+
+@media(min-width: 768px) {
+  .expanded {
+    height: 60dvh;
+    min-width: 60dvh;
+  }
+}

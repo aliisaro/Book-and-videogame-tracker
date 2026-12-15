@@ -14,7 +14,7 @@ export type Note = {
 };
 
 // what is sent to create a note: title, content and type are required, the rest is optional
-export type NewNote = Pick<Note, "title" | "content" | "createdAt"> & Partial<Pick<Note,| "libraryItemId" | "media" | "pinned">>;
+export type NewNote = Pick<Note, "title" | "content" | "createdAt"> & Partial<Pick<Note,| "libraryItemId" | "media" | "pinned" | "updatedAt">>;
 
 // what is sent to edit a note: any subset of the fields
 export type NoteUpdate = Partial<NewNote>;

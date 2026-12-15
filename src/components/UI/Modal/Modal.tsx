@@ -6,24 +6,29 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 
 type ModalProps = {
-  title: string;
+  title?: string;
   onClose: () => void;
+  noPanel?: boolean;
   children: React.ReactNode;
 }
 
-export function Modal({ title, onClose, children }: ModalProps) {
+export function Modal({ title, onClose, noPanel = false, children }: ModalProps) {
   return createPortal(
     <div className={styles.backdrop} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <Panel className={styles.modal}>
-        <div className={styles.header}>
-          <h2>{title}</h2>
-          <Button variant="ghost" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
-        </div>
+      {noPanel ? (
+        <div className={styles.bare}>{children}</div>
+      ) : (
+        <Panel className={styles.modal}>
+          <div className={styles.header}>
+            <h2>{title}</h2>
+            <Button variant="ghost" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
+          </div>
 
-        <div>
-          {children}
-        </div>
-      </Panel>
+          <div>
+            {children}
+          </div>
+        </Panel>
+      )}
     </div>,
     document.body
   );
